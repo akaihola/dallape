@@ -304,3 +304,168 @@ change was needed.
 [port documentation]: https://www.scaleway.com/en/docs/serverless-containers/reference-content/port-parameter-variable/
 [autoscaling reference]: https://www.scaleway.com/en/docs/serverless-containers/reference-content/containers-autoscaling/
 [container limits]: https://www.scaleway.com/en/docs/serverless-containers/reference-content/containers-limitations/
+
+
+## Production metadata gap, 2026-11-01
+
+Public users still receive JavaScript that discards backend format metadata,
+so available variants can be hidden and labels/download names can use catalog
+guesses. This dated recheck adds release evidence and a verification procedure;
+it does not fix the deployed service or undo acceptance of the implementation.
+Historical deployment results above retain their original dates and scope.
+
+At 2026-11-01 17:33:33 UTC, the agent fetched [the public JavaScript] with
+User-Agent `Mozilla/5.0`. Observed HTTP 200, 7,865 bytes, Cloudflare cache status
+`HIT`, `Age: 1289`, and `Cache-Control: max-age=14400`. SHA-256:
+
+```text
+c90df02bdc7e18a7455def4e9209227bce61c91e3eca1b49f693bd752e95212f
+```
+
+The response bytes exactly match [frontend/app.js] at commit `20e6c56`, dated
+2026-10-17. This source contains:
+
+```javascript
+v.formats = new Set(data.formats.map((f) => f.format_id));
+a.download = `${video.title ?? video.id} ${track.fmt.abr} kbps.${track.fmt.ext}`;
+```
+
+The latter is the filename assignment within the completed-track branch. The
+old client retains only IDs and uses fixed-catalog bitrate/container metadata.
+Local main at `e2b0ed6` includes accepted implementation `bade6f2`, retains a map
+of backend entries and uses the backend filename. Its app.js SHA-256 is
+`3c4a24c470c486834700d44acdc5bd30751855f3feece7ed30cb8680516e2408`.
+The conclusion rests on byte identity and these behaviors, not merely unequal
+hashes. The cache hit does not establish whether the origin image is old or
+only the cached asset is old. No origin, live format extraction or audio request
+was made in this follow-up.
+
+The agent reran four frontend metadata tests and ten backend contract cases;
+all passed, with one existing Starlette/AnyIO deprecation warning. Production
+metadata agreement remains unverified. The accepted metadata issue stays
+accepted; the [release-gate task] owns the next release check. The
+[reproducible-image task] and [public-service policy task] remain unstarted.
+
+### Metadata check after an authorized release
+
+Owner: Antti, the next authorized Scaleway release operator. Run only after a
+separately authorized container release containing the metadata change and its
+compatible backend. Record the full release commit and image digest first.
+These checks read the service; they do not build, push, restart, purge caches or
+change credentials. Audio selection still consumes normal extraction/transfer
+resources, so perform it only within that release's verification authorization.
+No action is requested before that event.
+
+1. From the repository root at the exact released commit, with Python 3.12+
+   and network access, run this public-source comparison. A browser cache
+   bypass or query-string URL alone does not prove the ordinary public URL is
+   current. This checks the ordinary public URL and retains its response in
+   memory without changing the repository:
+
+   ```bash
+   export RELEASE_COMMIT="$(git rev-parse HEAD)"
+   python3 - <<'PY_CHECK'
+   import hashlib
+   import os
+   import subprocess
+   import urllib.request
+   from datetime import datetime, UTC
+
+   revision = os.environ["RELEASE_COMMIT"]
+   subprocess.run(["git", "merge-base", "--is-ancestor", "bade6f2", revision], check=True)
+   expected = subprocess.check_output(["git", "show", f"{revision}:frontend/app.js"])
+   request = urllib.request.Request(
+       "https://dallape.vempai.men/app.js", headers={"User-Agent": "Mozilla/5.0"}
+   )
+   with urllib.request.urlopen(request, timeout=40) as response:
+       actual = response.read()
+       print(datetime.now(UTC).isoformat(), "HTTP", response.status)
+       for key in ("CF-Cache-Status", "Age", "Cache-Control", "ETag"):
+           print(key, response.headers.get(key))
+   print("release", revision)
+   print("public", len(actual), hashlib.sha256(actual).hexdigest())
+   print("candidate", len(expected), hashlib.sha256(expected).hexdigest())
+   print("PASS: released source served" if actual == expected else "FAIL: public source differs")
+   raise SystemExit(0 if actual == expected else 1)
+   PY_CHECK
+   ```
+
+   Save the output here. A mismatch fails the source gate and requires the
+   release owner to distinguish stale Cloudflare content from an old origin
+   image under separate authorization. Do not infer that a deploy or cache
+   purge succeeded from its command exit status alone.
+
+2. Open [the public application] in a fresh browser tab, open Developer Tools
+   Network with Preserve log enabled, and preview a short YouTube video. Click
+   a format to trigger the real `/api/formats` request. Save its status and
+   JSON response for this video, without signed upstream URLs or credentials.
+   Confirm the loaded app.js is the candidate checked in step 1. An extraction
+   error is a failed/unverified API gate, not evidence of missing formats.
+
+3. Use a returned known catalog ID, such as `140` or `251`, when available.
+   Compare that column's codec, extension and bitrate with the exact response
+   entry. A changed bitrate must replace the initial estimated catalog value.
+   After clean transfer completion, inspect the Download link's `download`
+   attribute and the audio response's decoded `Content-Disposition` filename.
+   Both must equal the selected entry's `filename`, including extension. The
+   `/api/audio` request's `format` parameter must equal its `format_id`, and
+   Content-Type must agree with the selected MIME container. Browser decoding
+   failure may leave the file download-only; it must not relabel it unavailable.
+
+4. Repeat with a real response containing unknown/language-variant IDs. The
+   captured multilingual sample used `TJ2ifmkGGus`; availability can change.
+   Preserve the exact suffixes, such as `139-23`, without stripping or merging
+   them. Each response ID must have a separate selectable column. Compare
+   language, variant note, codec, bitrate and extension with that exact entry,
+   and inspect its audio request and completed Download name as in step 3.
+   Never infer language from ID or bitrate. Save the selected IDs and observed
+   values, not a claim that the whole multilingual catalog was exercised.
+
+5. If a live entry lacks bitrate or size, confirm `Unknown bitrate` or
+   `Unknown size` before fetching, with no catalog substitute. Approximate size
+   must say `Estimated`; after completion the measured byte size replaces it.
+   An absent language must not acquire a language label. If the provider offers
+   no such entry, record that live edge case as unexercised and run the local
+   missing-field fixture check below. A local pass must be reported separately,
+   not as a live missing-field observation. Use the same rule if no suitable
+   known ID or multilingual variant is available: the corresponding live gate
+   remains unverified and requires a suitable sample before it can pass.
+
+6. Save UTC time, browser/version, release commit, image digest, video/format
+   IDs, sanitized format JSON, a screenshot of selected labels, request IDs,
+   response MIME, link filename and each pass/fail/unexercised result here.
+   Missing candidate source, substituted labels, merged IDs, wrong filename or
+   guessed missing values fail this metadata gate. Record extraction failures
+   separately from browser decoding limitations. Resume the [release-gate task]
+   with these observations; do not mark the whole release verified from this
+   metadata check alone.
+
+The agent executed the source-check block above against local release candidate
+`e2b0ed6` at 2026-11-01 17:34:55 UTC. It returned exit code 1 and
+`FAIL: public source differs`, as expected for the observed stale public file.
+The candidate was 22,264 bytes; public remained 7,865 bytes with the same hash
+recorded above. This checks the procedure's real failure path, not a simulated
+response. Its success path and live backend/browser agreement await the next
+authorized release.
+
+The existing local regression commands, from the repository root, are:
+
+```bash
+node --test --test-name-pattern='authoritative known-ID|captured variants|missing metadata|no supported formats' frontend/tests/app.test.js
+(cd backend && uv run --frozen pytest -q tests/test_app.py -k 'captured_multilingual or missing_bitrate or format_allowlist or download_filename or audio_formats_filter')
+python3 tools/check_tasks_md.py TASKS.md
+```
+
+The release-gate owner records a live missing-field case as unexercised when
+only the fixture check can cover it; that limitation must remain visible in the
+release evidence. No application-release hook exists in the repository or the
+T3 project scheduler as checked on 2026-11-01. No hook, recurring job or automatic
+wake-up was created. Antti runs this gate at the next authorized release and
+records its outcome here; an OS rebuild is not its trigger.
+
+[the public JavaScript]: https://dallape.vempai.men/app.js
+[the public application]: https://dallape.vempai.men/
+[frontend/app.js]: ../../frontend/app.js
+[release-gate task]: 11-document-actual-contracts-and-finish-the-existing-release-gate.md
+[reproducible-image task]: 7-verify-a-reproducible-youtube-capable-release-image.md
+[public-service policy task]: 8-bound-public-audio-work-and-decide-safe-cookie-policy.md

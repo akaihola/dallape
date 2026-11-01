@@ -17,3 +17,38 @@ Original step 8, F9 and remaining F4/F5 validation. Continue deployment evidence
 - Record complete backend/frontend regression results and local tracker check, plus image checks on a suitable host. Preserve historical failed/blocked attempts and distinguish historical evidence from new results.
 - In task [1], finish a real scale-to-zero cold start/loading-page check, and record remaining progressive playback, cross-origin and bounded-concurrency gates with image digest and cold/warm timings. Reuse existing exact full-transfer evidence where still applicable; state cookie mode if used.
 - Same-origin serving supersedes a mandatory frontend/config.js endpoint switch; retain the fallback configuration/image before future switches. Keep the scanner WAF deployment in its existing issue, without duplicating it.
+
+## Production metadata gate, 2026-11-01
+
+Public Dallapé users still receive the older client, which discards backend
+format details and can label downloads with catalog guesses. The metadata
+implementation remains accepted in [the tracker]; this is a release gap, not a
+reopened implementation task. No application behavior was changed in this
+follow-up. The [deployment record] now owns the dated observation and a concrete
+post-release procedure, including success, failure and unexercised cases.
+
+Owner: Antti, as the next authorized Scaleway release operator. The next event
+is a separately authorized container release containing the accepted metadata
+implementation and its compatible backend. After that release, Antti runs the
+[metadata verification procedure] and saves the release commit, image digest,
+UTC time, public source comparison and browser/API observations in the deployment
+record. Record this gate as passed only after the live checks succeed; local
+fixture tests alone do not establish production behavior. Do not deploy as part
+of this follow-up or start the image or public-service policy tasks here.
+
+The 2026-11-01 agent recheck ran four frontend metadata tests and ten backend
+contract cases successfully. One existing Starlette/AnyIO deprecation warning
+remains. Those checks cover changed known-ID metadata, exact language-variant
+IDs, names/MIME, missing values, estimates and the audio-only protocol allowlist.
+They establish local regression coverage, not release completion.
+
+T3's project scheduler returned no tasks on 2026-11-01, and the repository has
+no release-event continuation hook. No automatic wake-up was registered. The
+NixOS after-rebuild mechanism does not apply to a Scaleway container release.
+Antti resumes this evidence check after the authorized release, in this thread
+or in the release-gate work, and records the result in the deployment record.
+No new decision or deployment authorization is requested now.
+
+[the tracker]: ../../TASKS.md
+[deployment record]: 1-scaleway-deployment.md#production-metadata-gap-2026-11-01
+[metadata verification procedure]: 1-scaleway-deployment.md#metadata-check-after-an-authorized-release
