@@ -19,6 +19,9 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## Ordered backlog
 
+- [18] Review and correct Dallapé image-publish instructions
+  <!-- hai:{"id":"simple-dc49e373-77bd-4e1d-8c5e-08296f4d01e0","labels":["steward","review"],"createdAt":"2026-11-02T23:44:06.648Z","updatedAt":"2026-11-02T23:44:06.648Z"} -->
+
 ## Scheduled
 
 ## In Progress
@@ -96,7 +99,7 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 [2]: docs/tasks/2-gather-acceptance-evidence-for-the-5-legacy-review-queue-items.md
 
-<!-- hai:reserved-numbers:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 -->
+<!-- hai:reserved-numbers:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18 -->
 
 [3]: docs/tasks/3-check-the-2026-09-19-architecture-review-s-remediation-plan-against-th.md
 
@@ -127,6 +130,8 @@ Rules for TASKS.md usage are at the bottom of the file.
 [16]: docs/tasks/16-make-ruff-and-ty-pass-on-dallape-s-python-and-label-binary-sizes-mib.md
 
 [17]: docs/tasks/17-background-tab-audio-stutter-on-firefox.md
+
+[18]: docs/tasks/18-review-and-correct-dallap-image-publish-instructions.md
 
 ## Rules
 
