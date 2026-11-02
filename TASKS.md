@@ -19,10 +19,10 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## Ordered backlog
 
-- [18] Review and correct Dallapé image-publish instructions
-  <!-- hai:{"id":"simple-dc49e373-77bd-4e1d-8c5e-08296f4d01e0","labels":["steward","review"],"createdAt":"2026-11-02T23:44:06.648Z","updatedAt":"2026-11-02T23:44:06.648Z"} -->
-
 ## Scheduled
+
+- [18] Review and correct Dallapé image-publish instructions
+  <!-- hai:{"id":"simple-dc49e373-77bd-4e1d-8c5e-08296f4d01e0","labels":["steward","review"],"createdAt":"2026-11-02T23:44:06.648Z","updatedAt":"2026-11-02T23:44:13.343Z"} -->
 
 ## In Progress
 
