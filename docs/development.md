@@ -85,19 +85,76 @@ The API's separate no-Worker route is configured outside
 The [scanner WAF rule] is documented separately and still awaits deployment
 in [TASKS.md]. These are repository records, not a fresh live-configuration check.
 
-From the repository root on a configured deployment host:
+### Publish an image after release authorization
 
-```sh
+Antti, or an authorized release operator, runs this procedure in an interactive
+terminal under the existing deployment account on a suitable deployment host.
+Use the same account for login, build and push; rootless Podman credentials and
+images belong to that account. Do not use an agent account without that setup.
+
+Before running the block:
+
+- **Checkout:** start at the Dallapé repository root at the approved release
+  commit, with a clean working tree and the matching lockfile. Retain the
+  previous working image digest, lockfile and fallback configuration before
+  overwriting `latest`; the mutable tag alone is not a rollback reference.
+- **Host:** Bash, working Podman, enough build resources, and network access to
+  the registry and Scaleway are required. On NixOS, comma (`,`) must be able to
+  resolve `scw` through the Nix daemon. The block deliberately uses `, scw`.
+- **Account:** use the existing `drum-transcribe` Scaleway profile with access
+  to the recorded container in `fr-par` and permission to redeploy it. Use the
+  existing registry credential with push access to the `dallape` namespace;
+  this procedure does not create or renew credentials.
+- **Login:** at Podman's hidden password prompt, enter the existing Scaleway
+  secret API key for registry user `nologin`. Never put the value in commands,
+  shell history, chat, logs or repository files. [Podman login] uses the
+  account's configured credential store; its Linux default is a runtime auth
+  file that does not survive reboot. Do not dump that file or the CLI profile.
+
+Run the **whole block**. The explicit Bash process exits on a failed prerequisite,
+login, build or push, so later commands cannot redeploy an older registry image
+after that failure. `-c` leaves terminal stdin available for the hidden prompt.
+The profile check reads the container without printing its configuration; it
+does not prove push/redeploy permission, which the subsequent commands enforce.
+
+```bash
+bash -euo pipefail -c '
+test -f deploy/Dockerfile
+test -f backend/uv.lock
+command -v podman >/dev/null
+command -v , >/dev/null
+podman info >/dev/null
+, scw container container get 3e5fe326-ad5a-4389-b8b8-e7fc9fccc7a1 \
+  region=fr-par --profile drum-transcribe >/dev/null
+podman login --username nologin rg.fr-par.scw.cloud
 podman build -f deploy/Dockerfile -t rg.fr-par.scw.cloud/dallape/app:latest .
 podman push rg.fr-par.scw.cloud/dallape/app:latest
-, scw container container redeploy 3e5fe326-ad5a-4389-b8b8-e7fc9fccc7a1 --profile drum-transcribe
+, scw container container redeploy 3e5fe326-ad5a-4389-b8b8-e7fc9fccc7a1 \
+  region=fr-par --profile drum-transcribe
+'
 ```
 
-The recorded container request timeout is 900 seconds. Registry authentication
-and the `drum-transcribe` Scaleway profile are prerequisites. On NixOS, the comma
-command above supplies `scw` when it is not installed. Only after Worker edits,
-deploy it from the repository root. Use the token described in the [deployment
-record], then run:
+On failure, stop and resolve the failed step under the release authorization;
+do not run the later lines separately. A failed push may leave a local image,
+and a failed redeploy may follow a successful push. The block does not undo
+completed operations. Coordinate releases so another operator cannot overwrite
+`latest` between push and redeploy. [Scaleway redeploy] rolls out the registry
+image; a successful command alone does not establish healthy production behavior.
+
+Record the release commit, pushed image digest and UTC time in the [deployment
+record]. Then perform the separately authorized [production metadata check] and
+the existing release-gate checks for formats, full audio transfer, cold/warm
+behavior and playback. The September 26 and November 1, 2026 observations are
+historical evidence, not verification of a new release. The [Firefox audio task]
+still needs Antti's real-audio acceptance. Offline instruction checks do not
+establish which image is deployed or repair application behavior.
+
+### Separate Worker, WAF and rollback operations
+
+The recorded container request timeout is 900 seconds. An image release does
+not require a Worker deployment. Only after separately authorized Worker edits,
+deploy it from the repository root using the token described in the [deployment
+record]:
 
 ```sh
 (cd deploy/cloudflare && npx wrangler@4 deploy)
@@ -133,3 +190,7 @@ challenge-runtime reproducibility is part of the [release-image task].
 [release-image task]: tasks/7-verify-a-reproducible-youtube-capable-release-image.md
 [public-service and cookie-policy task]: tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
 [release-gate task]: tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
+[production metadata check]: tasks/1-scaleway-deployment.md#metadata-check-after-an-authorized-release
+[Firefox audio task]: tasks/17-background-tab-audio-stutter-on-firefox.md
+[Podman login]: https://docs.podman.io/en/latest/markdown/podman-login.1.html
+[Scaleway redeploy]: https://www.scaleway.com/en/developers/cli/container#redeploy-a-container

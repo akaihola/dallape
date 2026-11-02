@@ -4,6 +4,11 @@ title: Validate Scaleway Serverless Containers deployment
 
 # Scaleway deployment validation
 
+For a new, separately authorized image release, follow the canonical
+[image-publish procedure]. The dated plans and results below are historical;
+they do not establish the current deployed version. Keep production checks,
+Worker/WAF changes and rollback within their separate authorization boundaries.
+
 ## Goal and acceptance criteria
 
 Deploy the whole app (frontend and API from one container) to Scaleway
@@ -32,9 +37,9 @@ drum-transcribe), done 2026-09-26 (see "Result (2026-09-26)"):
 1. Scaleway (region `fr-par`): create a registry namespace `dallape`, a
    containers namespace `dallape` and a container `app` with the settings
    listed under "Container assumptions" below, except that
-   `ALLOWED_ORIGINS` is no longer needed for the frontend. Build and push:
-   `podman build -f deploy/Dockerfile -t rg.fr-par.scw.cloud/dallape/app:latest .`
-   then `podman push …` and deploy. Check `/`, `/api/health` and one
+   `ALLOWED_ORIGINS` is no longer needed for the frontend. The image was built,
+   pushed and deployed; use the [image-publish procedure] for future releases.
+   Check `/`, `/api/health` and one
    `/api/formats` + full `/api/audio` on the container's own
    `*.functions.fnc.fr-par.scw.cloud` URL.
 2. Add `dallape.vempai.men` as a custom domain on the container, then
@@ -304,6 +309,7 @@ change was needed.
 [port documentation]: https://www.scaleway.com/en/docs/serverless-containers/reference-content/port-parameter-variable/
 [autoscaling reference]: https://www.scaleway.com/en/docs/serverless-containers/reference-content/containers-autoscaling/
 [container limits]: https://www.scaleway.com/en/docs/serverless-containers/reference-content/containers-limitations/
+[image-publish procedure]: ../development.md#publish-an-image-after-release-authorization
 
 
 ## Production metadata gap, 2026-11-01
