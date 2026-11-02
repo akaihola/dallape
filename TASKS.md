@@ -23,14 +23,14 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## In Progress
 
-- [~] [18] Review and correct Dallapé image-publish instructions
-      <!-- hai:{"id":"simple-dc49e373-77bd-4e1d-8c5e-08296f4d01e0","labels":["steward","review"],"createdAt":"2026-11-02T23:44:06.648Z","updatedAt":"2026-11-02T23:44:30.293Z"} -->
-
 - [~] [*] Deploy the scanner-probe WAF rule defined in
       `docs/tasks/1-scaleway-deployment.md` (needs a Zone WAF Write token).
       <!-- hai:{"id":"simple-f44c0a9406fd9745","updatedAt":"2026-10-19T15:29:01.637Z"} -->
 
 ## Completed / Accepted
+
+- [ ] [18] Review and correct Dallapé image-publish instructions
+      <!-- hai:{"id":"simple-dc49e373-77bd-4e1d-8c5e-08296f4d01e0","labels":["steward","review"],"createdAt":"2026-11-02T23:44:06.648Z","updatedAt":"2026-11-02T23:52:08.329Z"} -->
 
 - [ ] [17] Background tab audio stutter on Firefox
       <!-- hai:{"id":"simple-694efe55-4ec6-41bf-a0a7-6dc9ab0a37f2","priority":"none","labels":[],"createdAt":"2026-10-24T07:11:53.138Z","updatedAt":"2026-10-24T07:45:57.055Z"} -->

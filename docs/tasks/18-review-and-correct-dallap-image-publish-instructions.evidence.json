@@ -1,0 +1,188 @@
+{
+  "items": [
+    {
+      "issue": "dallape [18]",
+      "hai_id": "simple-dc49e373-77bd-4e1d-8c5e-08296f4d01e0",
+      "title": "Review and correct Dallap\u00e9 image-publish instructions",
+      "repository": "/home/agent/.t3/worktrees/dallape/pacer-18-review-and-correct-dallape-image-publish-instructions-21d0c653",
+      "source_repository": "/home/agent/prg/dallape",
+      "base_commit": "8c2ab091118703bd509931c26cea9e1cbcac4fb0",
+      "delivery_commits": [
+        "06690ae8b344b62ca25f6cbf13589e2211f82cf3"
+      ],
+      "handoff": {
+        "thread_id": "21d0c653-abf2-4cab-86d6-017eee69fb73",
+        "run_id": "run:thread:21d0c653-abf2-4cab-86d6-017eee69fb73:ordinal:1",
+        "disposition": "complete",
+        "outcome": "Merged documentation makes prerequisite, login, build and push failures stop later release steps. Offline Bash/stub, tracker, link/render and documentation-scope checks only; no release, credential access or live application verification. Awaiting Antti acceptance.",
+        "next_actor": "Antti: review the corrected guide and settle the protected main thread to accept this documentation task."
+      },
+      "checks": [
+        {
+          "id": "bash-and-stubs",
+          "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\nrecord = Path('docs/tasks/18-review-and-correct-dallap-image-publish-instructions.md').read_text()\nexec(re.search(r'```python\\n(.*?)\\n```', record, re.S).group(1))\nPY",
+          "dependencies": {
+            "lock": {
+              "kind": "sha256",
+              "path": "backend/uv.lock"
+            },
+            "python3": {
+              "kind": "sha256",
+              "path": "/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14"
+            },
+            "bash": {
+              "kind": "sha256",
+              "path": "/nix/store/kwyi4bq5s2qgwbhz6cs4gjy57c2zdxws-bash-interactive-5.3p20/bin/bash"
+            }
+          }
+        },
+        {
+          "id": "tracker",
+          "command": "python3 tools/check_tasks_md.py TASKS.md",
+          "dependencies": {
+            "lock": {
+              "kind": "sha256",
+              "path": "backend/uv.lock"
+            },
+            "python3": {
+              "kind": "sha256",
+              "path": "/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14"
+            }
+          }
+        },
+        {
+          "id": "markdown-links-and-rendering",
+          "command": "python3 - 8c2ab091118703bd509931c26cea9e1cbcac4fb0 <<'PY'\nimport json\nfrom pathlib import Path\nimport re\nimport subprocess\nimport sys\nfrom urllib.parse import unquote, urlsplit\n\nbase = sys.argv[1]\nfiles = ['docs/development.md', 'docs/tasks/1-scaleway-deployment.md',\n         'docs/tasks/18-review-and-correct-dallap-image-publish-instructions.md']\n\ndef parse(text):\n    return json.loads(subprocess.check_output(\n        ['pandoc', '--from=gfm', '--to=json'], input=text, text=True))\n\ndef nodes(value, kind):\n    if isinstance(value, dict):\n        if value.get('t') == kind:\n            yield value['c']\n        for child in value.values():\n            yield from nodes(child, kind)\n    elif isinstance(value, list):\n        for child in value:\n            yield from nodes(child, kind)\n\nchecked = 0\nfor name in files:\n    path = Path(name)\n    text = path.read_text()\n    document = parse(text)\n    previous = parse(subprocess.check_output(['git', 'show', f'{base}:{name}'], text=True))\n    old_links = {node[2][0] for node in nodes(previous, 'Link')}\n    for url in {node[2][0] for node in nodes(document, 'Link')} - old_links:\n        parts = urlsplit(url)\n        if parts.scheme or parts.netloc:\n            continue\n        target = path.parent / unquote(parts.path) if parts.path else path\n        assert target.exists(), (name, url)\n        if parts.fragment:\n            headers = {node[1][0] for node in nodes(parse(target.read_text()), 'Header')}\n            assert unquote(parts.fragment) in headers, (name, url, headers)\n        checked += 1\n    for source in re.findall(r'^```(?:bash|python)\\n(.*?)\\n```$', text, re.M | re.S):\n        assert source in [node[1] for node in nodes(document, 'CodeBlock')], name\n    html = subprocess.check_output(['pandoc', '--from=gfm', '--to=html5'], input=text, text=True)\n    assert '```' not in re.sub(r'<pre.*?</pre>', '', html, flags=re.S), name\n    if name.endswith('instructions.md'):\n        assert '<details>' in html and '</details>' in html\n    print(f'PASS rendered Markdown/code fences: {name}')\nassert checked >= 4, checked\nprint(f'PASS changed relative links and heading destinations: {checked}')\nPY",
+          "dependencies": {
+            "lock": {
+              "kind": "sha256",
+              "path": "backend/uv.lock"
+            },
+            "python3": {
+              "kind": "sha256",
+              "path": "/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14"
+            },
+            "pandoc": {
+              "kind": "sha256",
+              "path": "/nix/store/a1kqfbb7rlcbj3iszb5v2wd73hq2ixp3-pandoc-cli-3.7.0.2/bin/pandoc"
+            }
+          }
+        },
+        {
+          "id": "documentation-scope",
+          "command": "python3 - <<'PY'\nimport subprocess\nexpected = {'docs/development.md', 'docs/tasks/1-scaleway-deployment.md', 'docs/tasks/18-review-and-correct-dallap-image-publish-instructions.md'}\nchanged = set(subprocess.check_output(['git', 'diff', '--name-only', '8c2ab091118703bd509931c26cea9e1cbcac4fb0', '06690ae8b344b62ca25f6cbf13589e2211f82cf3'], text=True).splitlines())\nassert changed == expected, changed\nsubprocess.run(['git', 'diff', '--check', '8c2ab091118703bd509931c26cea9e1cbcac4fb0', '06690ae8b344b62ca25f6cbf13589e2211f82cf3'], check=True)\nprint('PASS: delivery changes only the guide, deployment cross-reference and this task record; whitespace check passed')\nPY",
+          "dependencies": {
+            "lock": {
+              "kind": "sha256",
+              "path": "backend/uv.lock"
+            },
+            "python3": {
+              "kind": "sha256",
+              "path": "/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14"
+            }
+          }
+        }
+      ],
+      "evidence": {
+        "bash-and-stubs": {
+          "repository": "/home/agent/.t3/worktrees/dallape/pacer-18-review-and-correct-dallape-image-publish-instructions-21d0c653",
+          "tested_commit": "06690ae8b344b62ca25f6cbf13589e2211f82cf3",
+          "dependencies": {
+            "lock": {
+              "kind": "sha256",
+              "path": "/home/agent/.t3/worktrees/dallape/pacer-18-review-and-correct-dallape-image-publish-instructions-21d0c653/backend/uv.lock",
+              "value": "8375ce45ec71d86dae62e01ab82ed7e6ec001f998a82ec5b02ff788734246564"
+            },
+            "python3": {
+              "kind": "sha256",
+              "path": "/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14",
+              "value": "5c4a05f602b2e901adf6065899af4659229fb7e1290d6da3c3eb8f07e9a1f4a5"
+            },
+            "bash": {
+              "kind": "sha256",
+              "path": "/nix/store/kwyi4bq5s2qgwbhz6cs4gjy57c2zdxws-bash-interactive-5.3p20/bin/bash",
+              "value": "154b01534dd8eea7ac7083c7e45a8bb12898f3d76d1230c3b246e898e13e395f"
+            }
+          },
+          "issue": "dallape [18]",
+          "check": "bash-and-stubs",
+          "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\nrecord = Path('docs/tasks/18-review-and-correct-dallap-image-publish-instructions.md').read_text()\nexec(re.search(r'```python\\n(.*?)\\n```', record, re.S).group(1))\nPY",
+          "result": "pass",
+          "exit_code": 0,
+          "timestamp": "2026-11-02T23:50:46.557980+00:00"
+        },
+        "tracker": {
+          "repository": "/home/agent/.t3/worktrees/dallape/pacer-18-review-and-correct-dallape-image-publish-instructions-21d0c653",
+          "tested_commit": "06690ae8b344b62ca25f6cbf13589e2211f82cf3",
+          "dependencies": {
+            "lock": {
+              "kind": "sha256",
+              "path": "/home/agent/.t3/worktrees/dallape/pacer-18-review-and-correct-dallape-image-publish-instructions-21d0c653/backend/uv.lock",
+              "value": "8375ce45ec71d86dae62e01ab82ed7e6ec001f998a82ec5b02ff788734246564"
+            },
+            "python3": {
+              "kind": "sha256",
+              "path": "/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14",
+              "value": "5c4a05f602b2e901adf6065899af4659229fb7e1290d6da3c3eb8f07e9a1f4a5"
+            }
+          },
+          "issue": "dallape [18]",
+          "check": "tracker",
+          "command": "python3 tools/check_tasks_md.py TASKS.md",
+          "result": "pass",
+          "exit_code": 0,
+          "timestamp": "2026-11-02T23:50:57.097872+00:00"
+        },
+        "markdown-links-and-rendering": {
+          "repository": "/home/agent/.t3/worktrees/dallape/pacer-18-review-and-correct-dallape-image-publish-instructions-21d0c653",
+          "tested_commit": "06690ae8b344b62ca25f6cbf13589e2211f82cf3",
+          "dependencies": {
+            "lock": {
+              "kind": "sha256",
+              "path": "/home/agent/.t3/worktrees/dallape/pacer-18-review-and-correct-dallape-image-publish-instructions-21d0c653/backend/uv.lock",
+              "value": "8375ce45ec71d86dae62e01ab82ed7e6ec001f998a82ec5b02ff788734246564"
+            },
+            "python3": {
+              "kind": "sha256",
+              "path": "/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14",
+              "value": "5c4a05f602b2e901adf6065899af4659229fb7e1290d6da3c3eb8f07e9a1f4a5"
+            },
+            "pandoc": {
+              "kind": "sha256",
+              "path": "/nix/store/a1kqfbb7rlcbj3iszb5v2wd73hq2ixp3-pandoc-cli-3.7.0.2/bin/pandoc",
+              "value": "0a47b7d44630f9bf6a5aefd41831ef7833ba84c09993bc67322fc7869a2eb84c"
+            }
+          },
+          "issue": "dallape [18]",
+          "check": "markdown-links-and-rendering",
+          "command": "python3 - 8c2ab091118703bd509931c26cea9e1cbcac4fb0 <<'PY'\nimport json\nfrom pathlib import Path\nimport re\nimport subprocess\nimport sys\nfrom urllib.parse import unquote, urlsplit\n\nbase = sys.argv[1]\nfiles = ['docs/development.md', 'docs/tasks/1-scaleway-deployment.md',\n         'docs/tasks/18-review-and-correct-dallap-image-publish-instructions.md']\n\ndef parse(text):\n    return json.loads(subprocess.check_output(\n        ['pandoc', '--from=gfm', '--to=json'], input=text, text=True))\n\ndef nodes(value, kind):\n    if isinstance(value, dict):\n        if value.get('t') == kind:\n            yield value['c']\n        for child in value.values():\n            yield from nodes(child, kind)\n    elif isinstance(value, list):\n        for child in value:\n            yield from nodes(child, kind)\n\nchecked = 0\nfor name in files:\n    path = Path(name)\n    text = path.read_text()\n    document = parse(text)\n    previous = parse(subprocess.check_output(['git', 'show', f'{base}:{name}'], text=True))\n    old_links = {node[2][0] for node in nodes(previous, 'Link')}\n    for url in {node[2][0] for node in nodes(document, 'Link')} - old_links:\n        parts = urlsplit(url)\n        if parts.scheme or parts.netloc:\n            continue\n        target = path.parent / unquote(parts.path) if parts.path else path\n        assert target.exists(), (name, url)\n        if parts.fragment:\n            headers = {node[1][0] for node in nodes(parse(target.read_text()), 'Header')}\n            assert unquote(parts.fragment) in headers, (name, url, headers)\n        checked += 1\n    for source in re.findall(r'^```(?:bash|python)\\n(.*?)\\n```$', text, re.M | re.S):\n        assert source in [node[1] for node in nodes(document, 'CodeBlock')], name\n    html = subprocess.check_output(['pandoc', '--from=gfm', '--to=html5'], input=text, text=True)\n    assert '```' not in re.sub(r'<pre.*?</pre>', '', html, flags=re.S), name\n    if name.endswith('instructions.md'):\n        assert '<details>' in html and '</details>' in html\n    print(f'PASS rendered Markdown/code fences: {name}')\nassert checked >= 4, checked\nprint(f'PASS changed relative links and heading destinations: {checked}')\nPY",
+          "result": "pass",
+          "exit_code": 0,
+          "timestamp": "2026-11-02T23:50:58.371987+00:00"
+        },
+        "documentation-scope": {
+          "repository": "/home/agent/.t3/worktrees/dallape/pacer-18-review-and-correct-dallape-image-publish-instructions-21d0c653",
+          "tested_commit": "06690ae8b344b62ca25f6cbf13589e2211f82cf3",
+          "dependencies": {
+            "lock": {
+              "kind": "sha256",
+              "path": "/home/agent/.t3/worktrees/dallape/pacer-18-review-and-correct-dallape-image-publish-instructions-21d0c653/backend/uv.lock",
+              "value": "8375ce45ec71d86dae62e01ab82ed7e6ec001f998a82ec5b02ff788734246564"
+            },
+            "python3": {
+              "kind": "sha256",
+              "path": "/nix/store/xahxrjs30p3mw0a42bqg9ikgkikskw8m-python3-3.14.8/bin/python3.14",
+              "value": "5c4a05f602b2e901adf6065899af4659229fb7e1290d6da3c3eb8f07e9a1f4a5"
+            }
+          },
+          "issue": "dallape [18]",
+          "check": "documentation-scope",
+          "command": "python3 - <<'PY'\nimport subprocess\nexpected = {'docs/development.md', 'docs/tasks/1-scaleway-deployment.md', 'docs/tasks/18-review-and-correct-dallap-image-publish-instructions.md'}\nchanged = set(subprocess.check_output(['git', 'diff', '--name-only', '8c2ab091118703bd509931c26cea9e1cbcac4fb0', '06690ae8b344b62ca25f6cbf13589e2211f82cf3'], text=True).splitlines())\nassert changed == expected, changed\nsubprocess.run(['git', 'diff', '--check', '8c2ab091118703bd509931c26cea9e1cbcac4fb0', '06690ae8b344b62ca25f6cbf13589e2211f82cf3'], check=True)\nprint('PASS: delivery changes only the guide, deployment cross-reference and this task record; whitespace check passed')\nPY",
+          "result": "pass",
+          "exit_code": 0,
+          "timestamp": "2026-11-02T23:50:58.568521+00:00"
+        }
+      }
+    }
+  ]
+}

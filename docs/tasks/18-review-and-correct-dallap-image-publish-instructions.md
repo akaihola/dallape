@@ -166,3 +166,79 @@ audio suite or long-running local job was needed. The receipt below records
 fresh checks after merging, including resource measurements for each recorder
 invocation. Its commands contain the proof and link-check logic, so no new
 repository test framework or external test-script dependency is required.
+
+### Checks at the merged documentation commit
+
+The documentation is committed and merged on local `main`. No publication or
+release took place. Antti can now review a guarded procedure; production and
+Firefox audio behavior remain unverified by this task. No operational action
+or agent-owned repair remains for this documentation correction.
+
+Base commit: `8c2ab091118703bd509931c26cea9e1cbcac4fb0`. Delivery commit (the only one, oldest
+first): `06690ae8b344b62ca25f6cbf13589e2211f82cf3`. The start move was `8c2ab09`.
+Checks ran from the clean [retained task worktree] at the delivery commit.
+The feature branch remains attached there and is retained. No shared checkout
+was detached. The [receipt] records the exact commands, dependency hashes and
+native delivering thread/run identity. It has no acceptance verdict.
+
+- **bash-and-stubs:** Bash syntax and 11 isolated stub scenarios passed.
+  Failed preparation, profile access, login, build and push reached no later
+  command. Missing checkout, lockfile, Podman or comma reached no stub.
+- **tracker:** `python3 tools/check_tasks_md.py TASKS.md` passed.
+- **markdown-links-and-rendering:** Pandoc preserved the three documents'
+  code fences and resolved five added relative links and their headings.
+  The unchanged merged content is the rendered content inspected above.
+- **documentation-scope:** literal base/delivery Git hashes prove only the
+  guide, deployment cross-reference and this task record changed;
+  `git diff --check` passed. Later completion bookkeeping is outside that range.
+
+Concise terminal output from the recorded offline proof:
+
+```text
+Bash syntax: outer invocation and inner body PASS
+success: exit 0; prepare -> profile -> login -> build -> push -> redeploy; PASS
+failed prepare: exit 41; prepare; PASS
+failed profile: exit 41; prepare -> profile; PASS
+failed login: exit 41; prepare -> profile -> login; PASS
+failed build: exit 41; prepare -> profile -> login -> build; PASS
+failed push: exit 41; prepare -> profile -> login -> build -> push; PASS
+failed redeploy: exit 41; prepare -> profile -> login -> build -> push -> redeploy; PASS
+missing checkout: exit 1; no commands; PASS
+missing lockfile: exit 1; no commands; PASS
+missing podman: exit 1; no commands; PASS
+missing ,: exit 1; no commands; PASS
+```
+
+All four recorder invocations returned exit 0 and recorded `pass` at
+`06690ae8b344b62ca25f6cbf13589e2211f82cf3`. No required check was
+failed, skipped, stopped or unavailable. No application suite or live test was
+required or run. A preliminary renderer assertion treated literal backticks
+inside the Python example as unclosed fences; the assertion was corrected to
+inspect content outside rendered code blocks before the passing recorded run.
+
+### Recorder resource measurements
+
+Each row measures this command with the row's check ID, run from the clean
+worktree. The guard admitted one command at a time, monitored available memory
+and swap, and imposed a 180-second timeout. These resource measurements contain
+no command output; the check results are above.
+
+```bash
+uv run /home/agent/my-knowledge/agents/steward/scripts/check-evidence.py record /home/agent/.local/state/kandev-pacer/t3/evidence/197ab248cb5f2ee704f4c722a4a0621d57fc5b943530b4a702319c286df4d4c7.evidence.json 'dallape [18]' <check-id>
+```
+
+| Check ID | Outcome | Wait (s) | Admission MiB | Final MiB | Start swap MiB | Swap growth MiB | Elapsed (s) | Exit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| bash-and-stubs | started at once | 0.0 | 54759.8 | 54764.6 | 412.5 | 0.0 | 0.2 | 0 |
+| tracker | started at once | 0.0 | 54994.3 | 54989.6 | 412.5 | 0.0 | 0.1 | 0 |
+| markdown-links-and-rendering | started at once | 0.0 | 54989.0 | 54761.3 | 412.5 | 0.0 | 1.3 | 0 |
+| documentation-scope | started at once | 0.0 | 54768.9 | 54777.9 | 412.5 | 0.0 | 0.2 | 0 |
+
+Antti is the next actor: review the linked publishing procedure and the offline
+proof, then settle the protected main thread to accept this documentation
+correction. No supporting threads exist. Acceptance does not authorize a
+release or satisfy the separate production/Firefox audio gates. The completion
+commit leaves the task unchecked in Completed / Accepted.
+
+[retained task worktree]: http://tinni/.t3/worktrees/dallape/pacer-18-review-and-correct-dallape-image-publish-instructions-21d0c653/?f
+[receipt]: 18-review-and-correct-dallap-image-publish-instructions.evidence.json
