@@ -29,8 +29,8 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## Completed / Accepted
 
-- [ ] [18] Review and correct Dallapé image-publish instructions
-      <!-- hai:{"id":"simple-dc49e373-77bd-4e1d-8c5e-08296f4d01e0","labels":["steward","review"],"createdAt":"2026-11-02T23:44:06.648Z","updatedAt":"2026-11-02T23:52:08.329Z"} -->
+- [x] [18] Review and correct Dallapé image-publish instructions
+      <!-- hai:{"id":"simple-dc49e373-77bd-4e1d-8c5e-08296f4d01e0","labels":["steward","review"],"createdAt":"2026-11-02T23:44:06.648Z","updatedAt":"2026-11-03T21:32:45.379Z"} -->
 
 - [ ] [17] Background tab audio stutter on Firefox
       <!-- hai:{"id":"simple-694efe55-4ec6-41bf-a0a7-6dc9ab0a37f2","priority":"none","labels":[],"createdAt":"2026-10-24T07:11:53.138Z","updatedAt":"2026-10-24T07:45:57.055Z"} -->
