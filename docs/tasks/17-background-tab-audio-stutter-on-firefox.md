@@ -2,6 +2,19 @@ As soon as I switch to another browser tab on Firefox, the audio starts to stutt
 
 Tracker: [the dallape tracker](../../TASKS.md).
 
+## Live playback and acceptance, 2026-11-05
+
+Antti tested the deployed fix in Firefox. Returning to the tab caused about
+5–7 stutters, then playback continued flawlessly; Antti accepted that result.
+The background-tab stutter fix is live. The earlier execution record below
+describes the pre-deployment state.
+
+On November 2, Antti pushed the image and redeployed the container. The agent
+then compared the live frontend file with `main` and found them identical; the
+health endpoint returned `{"ok":true}`. That check established which frontend
+was served, while Antti's later listening test established the reported audio
+behavior.
+
 ## Execution record, 2026-10-24
 
 Worked on the task branch rebased onto `main` at `d1e55ef` (the start move).

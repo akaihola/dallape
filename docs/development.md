@@ -145,9 +145,10 @@ Record the release commit, pushed image digest and UTC time in the [deployment
 record]. Then perform the separately authorized [production metadata check] and
 the existing release-gate checks for formats, full audio transfer, cold/warm
 behavior and playback. The September 26 and November 1, 2026 observations are
-historical evidence, not verification of a new release. The [Firefox audio task]
-still needs Antti's real-audio acceptance. Offline instruction checks do not
-establish which image is deployed or repair application behavior.
+historical evidence, not verification of a new release. Antti accepted the
+[Firefox audio task] after a real-audio check on November 5, 2026. Offline
+instruction checks do not establish which image is deployed or repair application
+behavior.
 
 ### Separate Worker, WAF and rollback operations
 
