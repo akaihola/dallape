@@ -176,3 +176,52 @@ def test_format_allowlist_cannot_be_bypassed_by_unknown_ids(monkeypatch, changes
     monkeypatch.setattr(backend, "extract", lambda _: INFO | {"formats": [fmt]})
     assert client.get("/api/formats", params={"url": VIDEO_ID}).json()["formats"] == []
     assert client.get("/api/audio", params={"url": VIDEO_ID, "format": "new-variant"}).status_code == 404
+
+
+ENTRIES = [
+    {"id": VIDEO_ID, "title": "Never / Gonna", "channel": "Rick", "duration": 212,
+     "thumbnails": [{"url": "https://i.ytimg.com/vi/x/hqdefault.jpg"}, {"url": "https://i.ytimg.com/vi/x/hq720.jpg"}]},
+    {"id": "UCuAXFkgsw1L7xaCfnd5JJOw", "title": "a channel, not a video"},
+    {"id": "abcdefghijk", "title": None},
+]
+
+
+def test_search_endpoint(monkeypatch):
+    asked = []
+    monkeypatch.setattr(backend, "search_videos", lambda words: asked.append(words) or ENTRIES)
+    r = client.get("/api/search", params={"q": "  never gonna  "})
+    assert r.status_code == 200 and asked == ["never gonna"]
+    assert r.json() == {"results": [
+        {"id": VIDEO_ID, "title": "Never / Gonna", "channel": "Rick", "duration": 212,
+         "thumbnail": "https://i.ytimg.com/vi/x/hqdefault.jpg"},
+        {"id": "abcdefghijk", "title": None, "channel": None, "duration": None, "thumbnail": None},
+    ]}
+
+
+@pytest.mark.parametrize(("q", "status"), [("", 400), ("   ", 400), ("x" * 101, 422), (None, 422)])
+def test_search_rejects(monkeypatch, q, status):
+    monkeypatch.setattr(backend, "search_videos", lambda words: pytest.fail("searched"))
+    assert client.get("/api/search", params={} if q is None else {"q": q}).status_code == status
+
+
+def test_search_is_one_flat_youtube_search(monkeypatch):
+    seen = []
+
+    def fake_extract_info(self, url, download):
+        seen.append((url, download, self.params))
+        return {"entries": ENTRIES[:1]}
+
+    monkeypatch.setattr(backend.YoutubeDL, "extract_info", fake_extract_info)
+    assert backend.search_videos("never gonna") == ENTRIES[:1]
+    ((url, download, params),) = seen
+    assert (url, download) == ("ytsearch6:never gonna", False)
+    assert params["allowed_extractors"] == ["youtube:search"] and params["extract_flat"] is True
+
+
+def test_search_failure_is_generic(monkeypatch):
+    def fail(words):
+        raise backend.DownloadError("secret cookie detail")
+
+    monkeypatch.setattr(backend, "search_videos", fail)
+    r = client.get("/api/search", params={"q": "never gonna"})
+    assert r.status_code == 502 and r.json() == {"detail": "YouTube search failed"}

@@ -10,7 +10,7 @@ from time import monotonic
 from urllib.parse import parse_qs, quote, unquote, urlparse
 
 import anyio
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -24,6 +24,8 @@ PATH_PREFIXES = ("/shorts/", "/embed/", "/live/", "/v/")
 READ_SIZE = 64 * 1024
 SOCKET_TIMEOUT = 10
 STREAM_DEADLINE = 840
+SEARCH_RESULTS = 6
+SEARCH_MAX_CHARS = 100
 
 
 def parse_youtube(text: str) -> str | None:
@@ -65,6 +67,14 @@ def ydl_opts() -> dict:
 def extract(video_id: str) -> dict:
     with YoutubeDL(ydl_opts()) as ydl:
         return ydl.extract_info(f"https://www.youtube.com/watch?v={video_id}", download=False)
+
+
+def search_videos(words: str) -> list[dict]:
+    """One flat search page: titles and ids only, no per-video extraction."""
+    opts = ydl_opts() | {"allowed_extractors": ["youtube:search"], "extract_flat": True,
+                         "socket_timeout": SOCKET_TIMEOUT}
+    with YoutubeDL(opts) as ydl:
+        return ydl.extract_info(f"ytsearch{SEARCH_RESULTS}:{words}", download=False).get("entries") or []
 
 
 def mime_for(fmt: dict) -> str:
@@ -212,6 +222,21 @@ def formats(url: str):
         "duration": info.get("duration"),
         "formats": audio_formats(info),
     }
+
+
+@app.get("/api/search")
+def search(q: str = Query(max_length=SEARCH_MAX_CHARS)):
+    if not q.strip():
+        raise HTTPException(400, "no search words")
+    try:
+        entries = search_videos(q.strip())
+    except DownloadError:
+        raise HTTPException(502, "YouTube search failed") from None
+    return {"results": [
+        {"id": e["id"], "title": e.get("title"), "channel": e.get("channel"), "duration": e.get("duration"),
+         "thumbnail": (e.get("thumbnails") or [{}])[0].get("url")}
+        for e in entries if VIDEO_ID_RE.fullmatch(e.get("id") or "")
+    ]}
 
 
 @app.get("/api/audio")

@@ -107,10 +107,18 @@ an [OpenAPI schema]. [backend/app.py] defines these endpoints:
   query parameters. Success returns audio bytes with an attachment filename
   and container media type; the formats response's `mime` also includes codec
   information for browser playback.
+- **Search:** `GET /api/search?q=…` takes up to 100 characters of search
+  words and returns `results`: at most six YouTube videos, each with `id`,
+  `title`, `channel`, `duration` (seconds) and `thumbnail` (a picture URL;
+  any of the last four may be null). It reads one flat YouTube search page
+  with yt-dlp's `youtube:search` extractor only, so it extracts no video
+  and fetches nothing else. Only 11-character video IDs are returned.
+  [drum-transcribe] uses it to search from its link field.
 
-Invalid video input returns 400, missing required parameters return 422, an
-unavailable audio format returns 404, and yt-dlp `DownloadError` during extraction
-or an initial `AudioStreamError` returns 502 with generic detail. Other unexpected
+Invalid video input or blank search words return 400, missing required
+parameters or longer search words return 422, an unavailable audio format
+returns 404, and yt-dlp `DownloadError` during extraction or search or an
+initial `AudioStreamError` returns 502 with generic detail. Other unexpected
 exceptions are not mapped by these handlers.
 
 Each format retains `format_id`, `ext`, `acodec`, `abr` (kbps), `filesize`,
@@ -151,4 +159,5 @@ read, and does not bound extraction or total concurrent service work.
 [cache settings]: #cache-settings
 [backend settings]: development.md#configuration
 [interactive API documentation]: http://localhost:8000/docs
+[drum-transcribe]: https://plokkaus.vempai.men/
 [OpenAPI schema]: http://localhost:8000/openapi.json

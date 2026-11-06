@@ -66,7 +66,8 @@ Reload the page after changing frontend configuration.
 The application keeps no media files or durable data. `ydl_opts` leaves yt-dlp's
 filesystem cache enabled, and cookie mode can write the configured file. There
 is no application admission cap or media size/duration policy. The [stream
-contract] describes the existing timeouts and their limits.
+contract] describes the existing timeouts and their limits. A search is
+bounded only by its fixed six results and 100-character words.
 
 ## Recorded Scaleway deployment
 
