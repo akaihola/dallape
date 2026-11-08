@@ -214,7 +214,7 @@ def test_search_is_one_flat_youtube_search(monkeypatch):
     monkeypatch.setattr(backend.YoutubeDL, "extract_info", fake_extract_info)
     assert backend.search_videos("never gonna") == ENTRIES[:1]
     ((url, download, params),) = seen
-    assert (url, download) == ("ytsearch6:never gonna", False)
+    assert (url, download) == ("ytsearch30:never gonna", False)
     assert params["allowed_extractors"] == ["youtube:search"] and params["extract_flat"] is True
 
 
