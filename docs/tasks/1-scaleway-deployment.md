@@ -9,6 +9,26 @@ For a new, separately authorized image release, follow the canonical
 they do not establish the current deployed version. Keep production checks,
 Worker/WAF changes and rollback within their separate authorization boundaries.
 
+## Search release (2026-11-08)
+
+Drumless test users can now search YouTube through Dallapé. Antti authorized
+release to give test users access as soon as possible. The agent released
+commit `0a5912b` from akaihola@atom after the backend and frontend checks.
+Image `sha256:54e3cbec84474677446d5ca355aff18b312dd374715a431e66ea11e09dd20c17`
+was pushed and the existing container reported ready at 13:30:29 UTC.
+Health answered 200; public search returned six results in 1.83 s. Drumless
+was then released and displayed those results on its phone form.
+
+The preceding image is retained on atom as `app:before-search-20261108`,
+with its digest, baked-in lockfile and frontend configuration in the
+[search rollback directory]. The Worker, WAF and container settings were
+not changed. Full-audio and cold-start gates were not repeated for this
+additive endpoint and remain in their existing tasks. [Search evidence]
+contains the measurements and screenshots. User acceptance remains pending.
+
+[search rollback directory]: http://atom/prg/drum-transcribe/.cache/search-release/?f
+[Search evidence]: http://tinni/prg/drum-transcribe/.claude/verify-live/2026-11-08-search/?f
+
 ## Goal and acceptance criteria
 
 Deploy the whole app (frontend and API from one container) to Scaleway
