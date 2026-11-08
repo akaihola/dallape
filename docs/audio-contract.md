@@ -108,7 +108,7 @@ an [OpenAPI schema]. [backend/app.py] defines these endpoints:
   and container media type; the formats response's `mime` also includes codec
   information for browser playback.
 - **Search:** `GET /api/search?q=…` takes up to 100 characters of search
-  words and returns `results`: at most six YouTube videos, each with `id`,
+  words and returns `results`: at most thirty YouTube videos, each with `id`,
   `title`, `channel`, `duration` (seconds) and `thumbnail` (a picture URL;
   any of the last four may be null). It reads one flat YouTube search page
   with yt-dlp's `youtube:search` extractor only, so it extracts no video
