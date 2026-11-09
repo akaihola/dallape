@@ -29,11 +29,11 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## Completed / Accepted
 
-- [ ] [20] Return more YouTube matches for incremental Drumless search
-      <!-- hai:{"id":"simple-270f3c15-2577-4ba3-9075-1e29329c1ac5","createdAt":"2026-11-08T20:02:03.754Z","updatedAt":"2026-11-08T20:33:14.709Z"} -->
+- [x] [20] Return more YouTube matches for incremental Drumless search
+      <!-- hai:{"id":"simple-270f3c15-2577-4ba3-9075-1e29329c1ac5","createdAt":"2026-11-08T20:02:03.754Z","updatedAt":"2026-11-09T17:10:40.025Z"} -->
 
-- [ ] [19] Release YouTube search for Drumless test users
-      <!-- hai:{"id":"simple-e138a1dc-2387-419c-9195-4d28db9a7bb4","createdAt":"2026-11-08T13:24:29.413Z","updatedAt":"2026-11-08T13:48:21.386Z"} -->
+- [x] [19] Release YouTube search for Drumless test users
+      <!-- hai:{"id":"simple-e138a1dc-2387-419c-9195-4d28db9a7bb4","createdAt":"2026-11-08T13:24:29.413Z","updatedAt":"2026-11-09T17:10:39.837Z"} -->
 
 - [x] [18] Review and correct Dallapé image-publish instructions
       <!-- hai:{"id":"simple-dc49e373-77bd-4e1d-8c5e-08296f4d01e0","labels":["steward","review"],"createdAt":"2026-11-02T23:44:06.648Z","updatedAt":"2026-11-03T21:32:45.379Z"} -->

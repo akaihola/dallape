@@ -57,3 +57,19 @@ security tasks.
 
 [the combined release evidence]: http://tinni/prg/drum-transcribe/.claude/verify-live/2026-11-08-ready-part-search/?f
 [Drumless task 38]: http://tinni/prg/drum-transcribe/docs/tasks/38-search-while-typing-and-browse-more-matches.md?f
+
+## Accepted (2026-11-09)
+
+Antti confirmed that the current Drumless YouTube search works fine on
+Linux Chromium and explicitly asked to accept the corresponding tasks. This
+accepts the larger bounded Dallape search response as the backend part of
+Drumless task 38's released incremental search. Acceptance is based on his
+end-to-end feature confirmation; it does not claim he measured the backend
+result count separately. Other Dallape release gates remain in their existing
+tasks.
+
+Accepted in [the deployment thread]. The agent recorded this acceptance
+through Hai; tracker and task descriptions remain uncommitted under the
+repository security rule.
+
+[the deployment thread]: t3-thread://v1/mcp:b7526f35-1ed8-4c44-8051-a0db4657d413
