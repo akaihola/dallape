@@ -29,6 +29,9 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## Completed / Accepted
 
+- [ ] [20] Return more YouTube matches for incremental Drumless search
+      <!-- hai:{"id":"simple-270f3c15-2577-4ba3-9075-1e29329c1ac5","createdAt":"2026-11-08T20:02:03.754Z","updatedAt":"2026-11-08T20:33:14.709Z"} -->
+
 - [ ] [19] Release YouTube search for Drumless test users
       <!-- hai:{"id":"simple-e138a1dc-2387-419c-9195-4d28db9a7bb4","createdAt":"2026-11-08T13:24:29.413Z","updatedAt":"2026-11-08T13:48:21.386Z"} -->
 
@@ -102,7 +105,7 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 [2]: docs/tasks/2-gather-acceptance-evidence-for-the-5-legacy-review-queue-items.md
 
-<!-- hai:reserved-numbers:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19 -->
+<!-- hai:reserved-numbers:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 -->
 
 [3]: docs/tasks/3-check-the-2026-09-19-architecture-review-s-remediation-plan-against-th.md
 
@@ -137,6 +140,8 @@ Rules for TASKS.md usage are at the bottom of the file.
 [18]: docs/tasks/18-review-and-correct-dallap-image-publish-instructions.md
 
 [19]: docs/tasks/19-release-youtube-search-for-drumless-test-users.md
+
+[20]: docs/tasks/20-return-more-youtube-matches-for-incremental-drumless-search.md
 
 ## Rules
 

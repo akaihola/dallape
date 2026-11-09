@@ -9,6 +9,34 @@ For a new, separately authorized image release, follow the canonical
 they do not establish the current deployed version. Keep production checks,
 Worker/WAF changes and rollback within their separate authorization boundaries.
 
+## Thirty search matches (2026-11-08)
+
+Drumless searchers now receive up to 30 YouTube choices, replacing the six
+shown by the preceding release. Antti requested incremental search and more
+scrollable matches. The agent merged
+`7222b71f6cdbad153fdbff9a855babd70cc0afca` after 77 backend tests and the
+frontend Node checks passed on atom. The image was built and pushed by
+akaihola@atom, and the existing container became ready at 20:25:08 UTC:
+`sha256:6d7d513ca5b9c26f9cd6e633d500aaf01aa2fb7948dc82539b0402119044ecbf`.
+
+Drumless's dependent web release followed at 20:25:52 UTC. A read-only live
+query through its search form returned 30 Herbie Hancock Cantaloupe Island
+choices; no result was selected and no cloud song was added. The bounded
+phone/desktop region and one-second typing delay were checked there. The
+preceding image is tagged `app:before-incremental-20261108`; its image
+identity, baked-in lockfile and frontend configuration are retained in
+[the incremental-search rollback directory]. [Combined search evidence]
+contains screenshots, check outputs, hashes and release receipts.
+
+Next owner: Antti tests and accepts the combined search enhancement in the
+original Drumless deployment thread. The agent records acceptance or fixes
+reported defects. Full-audio and cold-start release gates were not repeated
+for this result-count change; their existing tasks remain open. No Worker,
+WAF, secret or container-setting change was made.
+
+[the incremental-search rollback directory]: http://atom/prg/drum-transcribe/.cache/playback-search/?f
+[Combined search evidence]: http://tinni/prg/drum-transcribe/.claude/verify-live/2026-11-08-ready-part-search/?f
+
 ## Search release (2026-11-08)
 
 Drumless test users can now search YouTube through Dallapé. Antti authorized
