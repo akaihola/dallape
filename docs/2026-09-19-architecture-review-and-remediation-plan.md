@@ -295,15 +295,15 @@ the deployed same-origin topology, but that does not retire the reliability work
    unsupported-MSE incomplete track, swallows `play()` rejection and omits rate
    and volume synchronization. The successful Chromium path recorded in
    `db6feca` does not exercise unsupported MSE, decode failure or interruption.
-   Proposals [HAI-4] and [HAI-5].
+   Proposals HAI-4 (retired task 4) and HAI-5 (retired task 5).
 2. **F2, still open.** `frontend/app.js:17-43,75-89` retains a rejected
    `v.loading`, lacks a post-await selection check and can use a player before
-   its first readiness event. No later lifecycle tests were added. [HAI-4].
+   its first readiness event. No later lifecycle tests were added. HAI-4 (retired task 4).
 3. **F3, still open.** `backend/app.py:77-94,133-143` still advances ranges by
    requested offsets without validating response status, Content-Range or byte
    count. `frontend/app.js:95-120` still treats reader EOF as completion and
    replaces expected length with received length. The ideal-range fixture and
-   historically exact downloads prove happy paths only. [HAI-6].
+   historically exact downloads prove happy paths only. HAI-6 (retired task 6).
 4. **F4, partly done.** `11da77e` supplies the current frozen image recipe at
    `deploy/Dockerfile:3-10`; `db6feca` records successful anonymous extraction and
    full transfers from Scaleway. `546d85a` records an image ID and custom-PORT
@@ -329,11 +329,11 @@ the deployed same-origin topology, but that does not retire the reliability work
    [HAI-8] requires a policy decision before retaining or enabling it.
 7. **F7, still open.** `frontend/app.js:7,39,95-113,140-163` still retains every
    video/chunk/Blob, never revokes object URLs and has no abort or cache budget.
-   [HAI-9].
+   HAI-9 (retired task 9).
 8. **F8, still open.** `frontend/app.js:13,67-72,95-113,179-198` still retains
    only format IDs and uses static metadata for columns, MIME and filenames.
    `backend/tests/test_app.py:14-15` still supplies 129 kbps for ID 140 while the
-   client table says 128. No unknown-ID/variant fixtures were added. [HAI-10].
+   client table says 128. No unknown-ID/variant fixtures were added. HAI-10 (retired task 10).
 9. **F9, partly done.** `11da77e` corrects the frontend-test glob, documents
    same-origin deployment and adds a health test. `db6feca` adds live transfer
    and browser evidence; `546d85a` adds complete suite/build/smoke results.
@@ -342,7 +342,7 @@ the deployed same-origin topology, but that does not retire the reliability work
    directories and a blocking server command in one block, promises all formats
    and provider fallback, omits backend validation in its responsibility table,
    and describes nonexistent progress requests. No tested browser capability
-   matrix or bounded-retention behavior is documented. [HAI-4]–[HAI-11], with
+   matrix or bounded-retention behavior is documented. HAI-4 (retired task 4)–[HAI-11], with
    regression coverage owned by the fix it protects.
 
 ### Ordered remediation steps
@@ -353,7 +353,7 @@ the deployed same-origin topology, but that does not retire the reliability work
    concurrent deduplication, stale-video errors/audio, rapid first-player
    submissions and same-format retry checks are still absent. README has no
    retry contract. The original no-migration/static-asset rollback remains
-   appropriate. File the whole remaining step as [HAI-4], with no prerequisite.
+   appropriate. File the whole remaining step as HAI-4 (retired task 4), with no prerequisite.
 2. **Switch only to usable audio, still open.** F1's attachment, buffered-range,
    Blob fallback, error recovery, rate and mute/volume work is unchanged.
    `db6feca` contributes one successful Chromium/Opus playback and seek record;
@@ -361,14 +361,14 @@ the deployed same-origin topology, but that does not retire the reliability work
    delayed-sourceopen, decode/append/play failure, pause/resume, unbuffered seek,
    non-1x and switching matrix. Real AAC/Opus fixtures and a documented browser
    matrix remain. Keep completed-Blob fallback and static rollback as planned.
-   [HAI-5] depends on [HAI-4].
+   HAI-5 (retired task 5) depends on HAI-4 (retired task 4).
 3. **Stream integrity and failure behavior, still open.** F3 remains unchanged.
    No fault-injection matrix, real Uvicorn framing checks, verified-offset retry,
    pre-header readiness or sanitized midstream-failure contract was added.
    Historical full transfers are useful release evidence but do not validate
    ignored/wrong/short ranges, 403/416, early/midstream failures, unknown sizes or
    disconnect cleanup. Preserve endpoint/query compatibility and the original
-   independent backend rollback. [HAI-6] depends on [HAI-4]; it also owns the
+   independent backend rollback. HAI-6 (retired task 6) depends on HAI-4 (retired task 4); it also owns the
    original malformed-authority boundary check.
 4. **Reproducible YouTube-capable image, partly done.** The frozen clean image
    recipe, exclusion of tests/credentials and real provider extraction/transfer
@@ -389,20 +389,20 @@ the deployed same-origin topology, but that does not retire the reliability work
    permissions, cleanup/concurrency tests and sanitized public failures remain
    if cookie mode is retained. No real credentials belong in CI. Configuration
    rollback and independent cookie disablement still need documenting. [HAI-8]
-   depends on [HAI-6] and [HAI-7], retaining the policy decision before cookie use.
+   depends on HAI-6 (retired task 6) and [HAI-7], retaining the policy decision before cookie use.
 6. **Bound browser retention, still open.** F7's budgets, eviction/clearing,
    aborts, callback/buffer teardown, object-URL revocation and redundant-chunk
    release are all absent. There are no bounded-byte, refetch, active-URL or
    success/error/abort ownership checks or browser memory observations. Keep
    tab-only storage and independently reversible eviction policy; document
-   fetch-once as applying while retained. [HAI-9] depends on [HAI-4] and [HAI-5].
+   fetch-once as applying while retained. HAI-9 (retired task 9) depends on HAI-4 (retired task 4) and HAI-5 (retired task 5).
 7. **Actual format metadata, still open.** F8's authoritative merge, unknown-ID
    rendering, accurate or estimated/unknown labels, shared metadata for MIME and
    filenames, and unavailable-versus-unplayable distinction are all absent.
    Changed-bitrate, missing-fields, empty-formats and captured language/variant
    fixtures remain. The backend allowlist survives unchanged. Keep compatible
    response keys and the original backend-first order if fields must be added.
-   [HAI-10] depends on [HAI-5].
+   HAI-10 (retired task 10) depends on HAI-5 (retired task 5).
 8. **Documentation and existing deployment gate, partly done.** `11da77e` fixes
    the frontend test glob and deployment topology. `db6feca` records public
    extraction, exact direct/proxied transfer, normal browser playback/seek and
@@ -413,22 +413,22 @@ the deployed same-origin topology, but that does not retire the reliability work
    Image digest, actual scale-to-zero/loading-page behavior, playback during
    transfer rather than only completed playback, cross-origin behavior and
    measured bounded concurrency remain unverified. Preserve dated failed
-   attempts, fallback and deployment records in task [1]. A mandatory switch to
+   attempts, fallback and deployment records in task 1 (retired task 1). A mandatory switch to
    a separate API endpoint in `frontend/config.js` is obsolete because the
    deployed image serves both sides on one origin; retain known fallback assets,
    config and image before future service switches. [HAI-11] depends on
-   [HAI-4]–[HAI-10] and finishes the gate in existing task [1], not another
+   HAI-4 (retired task 4)–HAI-10 (retired task 10) and finishes the gate in existing task 1 (retired task 1), not another
    provider-migration project.
 
 ### Original lower-priority observations
 
 - Malformed URL authorities, **still open**. `parse_youtube` still calls
-  `urlparse` outside error mapping. Include the 400/parity fixture in [HAI-6].
+  `urlparse` outside error mapping. Include the 400/parity fixture in HAI-6 (retired task 6).
 - Input label and accessible selected/loading state, **still open**.
   `frontend/index.html:16` and the visual-only active class are unchanged.
-  Include keyboard/screen-reader checks with [HAI-5]'s playback UI work.
+  Include keyboard/screen-reader checks with HAI-5 (retired task 5)'s playback UI work.
 - iframe script/player errors, **still open**. `frontend/app.js:17-30` still has
-  no visible load/error recovery. Include these in [HAI-4]'s readiness tests.
+  no visible load/error recovery. Include these in HAI-4 (retired task 4)'s readiness tests.
 - Rendering frequency, **still open as a measurement question**, not a
   demonstrated bottleneck. No profiling evidence or relevant code change was
   added. Defer; no optimization proposal is justified for this tier-3 tool.
@@ -440,7 +440,7 @@ the deployed same-origin topology, but that does not retire the reliability work
   it in [HAI-8] and [HAI-11]; do not add durable storage.
 - Independent URL validation, **done before this review**, in backend commit
   `8d5025d` and frontend commit `2cfb219`. Both trust boundaries remain. Shared regression
-  fixtures are still useful in [HAI-6]; a schema generator remains unjustified.
+  fixtures are still useful in HAI-6 (retired task 6); a schema generator remains unjustified.
 - Tracker checker coverage/identity semantics, **still open as optional tooling
   work**. `tools/check_tasks_md.py` is unchanged and has no tests. No actual
   maintenance failure was found in this audit, so defer rather than file a
@@ -464,14 +464,14 @@ claim that cold-start behavior has been validated.
 
 ### Proposal and backlog reconciliation
 
-Created [HAI-4] through [HAI-11] with `hai-tasks create`, each labelled `steward`
+Created HAI-4 (retired task 4) through [HAI-11] with `hai-tasks create`, each labelled `steward`
 under `Unverified proposals`, with acceptance criteria and dependencies in both
 the tracker and description frontmatter. They correspond to remediation steps
 1–8 above and remain unpromoted. Cookie work is conditional on the public-content
 policy; original low-priority boundary/accessibility checks are folded into the
 relevant proposals. No speculative performance or checker work was filed.
 
-Existing deployment task [1], the scanner WAF issue and the five legacy
+Existing deployment task 1 (retired task 1), the scanner WAF issue and the five legacy
 acceptance-queue items retain their ownership and acceptance state. The old
 review's statement that no remediation tracker items exist is now historical.
 No service switch or deployment is authorized by these proposals.
@@ -481,12 +481,8 @@ The Hai readback verifies proposal state, steward labels, descriptions and
 prerequisite references. Original review text is byte-for-byte preserved as the
 prefix of this document; only this dated section was appended.
 
-[1]: tasks/1-scaleway-deployment.md
-[HAI-4]: tasks/4-fix-audio-request-ownership-and-retry-recovery.md
-[HAI-5]: tasks/5-activate-replacement-audio-only-when-it-can-play.md
-[HAI-6]: tasks/6-validate-audio-stream-bytes-and-failure-recovery.md
 [HAI-7]: tasks/7-verify-a-reproducible-youtube-capable-release-image.md
 [HAI-8]: tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
-[HAI-9]: tasks/9-bound-browser-audio-retention-and-clean-retired-tracks.md
-[HAI-10]: tasks/10-use-backend-format-metadata-for-playback-and-downloads.md
 [HAI-11]: tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
+
+Retired task sources (1, 4, 5, 6, 9, 10): `git show d63d8d4817548d9d9344464eb42be2649ee21f20:TASKS.md`.

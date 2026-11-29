@@ -1,5 +1,5 @@
 ---
-depends-on: [6, 7]
+depends-on: [7]
 ---
 
 # Bound public audio work and decide safe cookie policy

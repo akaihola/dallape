@@ -76,14 +76,14 @@ bounded only by its fixed six results and 100-character words.
 and defaults `PORT` to 8080; the entry command reads `PORT`. A local uvicorn
 invocation uses its own CLI port option instead.
 
-The [deployment record] describes the proxied Cloudflare CNAME, Scaleway
+The deployment record (retired task 1) describes the proxied Cloudflare CNAME, Scaleway
 container, resource IDs and measured timings. [deploy/cloudflare/worker.js]
 returns a 503 "Starting up…" page for navigation requests after 2.5 seconds,
 upstream fetch failure or upstream status 502 and above. The page polls health
 every two seconds and reloads once healthy. Non-navigation requests pass through.
 The API's separate no-Worker route is configured outside
 [deploy/cloudflare/wrangler.toml]; that exclusion is not enforced by the handler.
-The [scanner WAF rule] is documented separately and still awaits deployment
+The scanner WAF rule (retired task 1) is documented separately and still awaits deployment
 in [TASKS.md]. These are repository records, not a fresh live-configuration check.
 
 ### Publish an image after release authorization
@@ -143,11 +143,11 @@ completed operations. Coordinate releases so another operator cannot overwrite
 image; a successful command alone does not establish healthy production behavior.
 
 Record the release commit, pushed image digest and UTC time in the [deployment
-record]. Then perform the separately authorized [production metadata check] and
+record]. Then perform the separately authorized production metadata check (retired task 1) and
 the existing release-gate checks for formats, full audio transfer, cold/warm
 behavior and playback. The September 26 and November 1, 2026 observations are
 historical evidence, not verification of a new release. Antti accepted the
-[Firefox audio task] after a real-audio check on November 5, 2026. Offline
+Firefox audio task (retired task 17) after a real-audio check on November 5, 2026. Offline
 instruction checks do not establish which image is deployed or repair application
 behavior.
 
@@ -185,14 +185,12 @@ challenge-runtime reproducibility is part of the [release-image task].
 [cache settings]: audio-contract.md#cache-settings
 [stream contract]: audio-contract.md#http-contract
 [deploy/Dockerfile]: ../deploy/Dockerfile
-[deployment record]: tasks/1-scaleway-deployment.md
 [deploy/cloudflare/worker.js]: ../deploy/cloudflare/worker.js
 [deploy/cloudflare/wrangler.toml]: ../deploy/cloudflare/wrangler.toml
-[scanner WAF rule]: tasks/1-scaleway-deployment.md#block-scanner-probes-with-cloudflare-waf
 [release-image task]: tasks/7-verify-a-reproducible-youtube-capable-release-image.md
 [public-service and cookie-policy task]: tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
 [release-gate task]: tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
-[production metadata check]: tasks/1-scaleway-deployment.md#metadata-check-after-an-authorized-release
-[Firefox audio task]: tasks/17-background-tab-audio-stutter-on-firefox.md
 [Podman login]: https://docs.podman.io/en/latest/markdown/podman-login.1.html
 [Scaleway redeploy]: https://www.scaleway.com/en/developers/cli/container#redeploy-a-container
+
+Retired task sources (1, 17): `git show d63d8d4817548d9d9344464eb42be2649ee21f20:TASKS.md`.

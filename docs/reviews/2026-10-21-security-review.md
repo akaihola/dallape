@@ -17,7 +17,7 @@ allows, not a code defect:
 | S2 | The origin is reachable without Cloudflare, and the docs publish its address | Low now; Medium if [8] relies on Cloudflare | Medium |
 | S3 | Public responses and the image lack defence-in-depth hardening (docs routes, security headers, root user, stray files, download names) | Low | Low |
 
-The service is already public. [The deployment record][deploy-result] has it
+The service is already public. The deployment record (retired task 1) has it
 live at `dallape.vempai.men` since 2026-09-26, and scanners found the hostname
 within two minutes of its certificate being issued. The findings apply to the
 running service now, not only at a later launch.
@@ -64,9 +64,9 @@ were not scanned; they are not pushed.
 
 - **Evidence:** [backend/app.py:181–186][app] installs `CORSMiddleware` with
   `allow_origins=os.environ.get("ALLOWED_ORIGINS", "*")`. The
-  [deployment record][deploy-result] (lines 85–87) sets no environment
+  deployment record (retired task 1) (lines 85–87) sets no environment
   variables, so `ALLOWED_ORIGINS` keeps `*`. The plan's
-  [container assumptions][deploy-assumptions] had listed
+  container assumptions (retired task 1) had listed
   `ALLOWED_ORIGINS=https://dallape.vempai.men` instead.
   [README.md:188–191][readme] presents the default as a feature: "CORS origins for
   third-party API users, default `*`". The shipped frontend does not need CORS:
@@ -94,7 +94,7 @@ were not scanned; they are not pushed.
 
 ### S2 — The origin is reachable without Cloudflare, and the docs publish its address
 
-- **Evidence:** the [deployment record][deploy-result] (lines 82 and 87–88) lists
+- **Evidence:** the deployment record (retired task 1) (lines 82 and 87–88) lists
   the container as `public` and writes out its own
   `*.functions.fnc.fr-par.scw.cloud` URL, repeated as the CNAME target on
   line 94. Nothing in [backend/app.py][app] checks that a request came through
@@ -102,7 +102,7 @@ were not scanned; they are not pushed.
   unchanged and adds no marker.
 - **Effect:** a client that calls the container URL skips everything Cloudflare
   does. That includes the defined
-  [scanner-probe WAF rule][waf] (In Progress in the [tracker]), any Cloudflare rate
+  scanner-probe WAF rule (retired task 1) (In Progress in the [tracker]), any Cloudflare rate
   limiting or bot rule that [8] might choose, and the loading page. On a direct
   request, `CF-Connecting-IP` and `X-Forwarded-For` are set by the caller, so
   per-client admission keyed on them can be spoofed. Removing the URL from the
@@ -273,7 +273,7 @@ The steward decides whether to file these.
 - **Work:** in [backend/app.py][app], allow no cross-origin access when
   `ALLOWED_ORIGINS` is unset or empty. Install the CORS middleware only for the
   listed origins. Update [README.md][readme] so the variable is an opt-in for
-  named third-party sites, and correct the [deployment record][deploy-result]'s
+  named third-party sites, and correct the deployment record (retired task 1)'s
   reasoning. Don't present CORS as access control; [8] still bounds direct
   clients.
 - **Acceptance:** with no `ALLOWED_ORIGINS`, an `Origin: https://example.org`
@@ -285,7 +285,7 @@ The steward decides whether to file these.
 
 ### D2 — Decide whether Cloudflare is a security boundary, and lock the origin if it is
 
-- **Work:** record the decision in [docs/tasks/1-scaleway-deployment.md][deploy-result].
+- **Work:** record the decision in docs/tasks/1-scaleway-deployment.md (retired task 1).
   If Cloudflare is a boundary: make the origin refuse requests that did not come
   through the zone. For example, a Cloudflare request-header transform adds a
   secret header on both the Worker route and the `/api/*` route, the app
@@ -334,9 +334,6 @@ The steward decides whether to file these.
 [11]: ../tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
 [tracker]: ../../TASKS.md
 [original-review]: ../2026-09-19-architecture-review-and-remediation-plan.md
-[deploy-result]: ../tasks/1-scaleway-deployment.md#result-2026-09-26
-[deploy-assumptions]: ../tasks/1-scaleway-deployment.md#container-assumptions
-[waf]: ../tasks/1-scaleway-deployment.md#block-scanner-probes-with-cloudflare-waf
 [readme]: ../../README.md
 [uv-lock]: ../../backend/uv.lock
 [backend-dir]: ../../backend/
@@ -357,3 +354,5 @@ The steward decides whether to file these.
 [gitignore]: ../../.gitignore
 [check-audio]: ../../tools/check_audio_browser.mjs
 [check-tasks]: ../../tools/check_tasks_md.py
+
+Retired task sources (1): `git show d63d8d4817548d9d9344464eb42be2649ee21f20:TASKS.md`.

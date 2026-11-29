@@ -1,7 +1,7 @@
 # Documentation review, 2026-10-22
 
 Reviewed local `main` at `6aa4536fe81a3c13bdeebdc8060fc1bc1226fc9c`,
-including the committed start move for [the documentation audit]. The worktree
+including the committed start move for the documentation audit (retired task 15). The worktree
 was rebased onto that commit before the baseline tests. This is a source and
 text audit, not a new production or browser certification.
 
@@ -76,7 +76,7 @@ yt-dlp `2026.8.19`: `YoutubeDL.close/save_cookies`, `YoutubeDLCookieJar.save` an
   statuses at least 502, as its `fetch` handler does; API bypass depends on the
   separately recorded route, absent from [deploy/cloudflare/wrangler.toml].
   Registry/profile requirements and deployment commands remain linked to the
-  [deployment record], without presenting dated measurements as new checks.
+  deployment record (retired task 1), without presenting dated measurements as new checks.
   Linked existing open release/cookie work instead of implying it is complete.
 - **[backend/app.py]:** module docstring now qualifies filesystem state, matching
   `ydl_opts`, `extract`, `read_chunks` and the locked dependency methods above.
@@ -107,7 +107,7 @@ yt-dlp `2026.8.19`: `YoutubeDL.close/save_cookies`, `YoutubeDLCookieJar.save` an
   the fixture and its backend projection. `audio_formats` and
   `download_filename` are checked by `test_captured_multilingual_contract_and_audio_selection`
   in [backend/tests/test_app.py]. Historical capture claims are unchanged.
-- **[The documentation audit][the documentation audit]:** appended only an
+- **The documentation audit (retired task 15):** appended only an
   execution/resource record required by the task workflow. The original brief
   remains intact. Other task files, earlier reviews and the dated architecture
   review are unchanged. This new review records the audit and evidence.
@@ -144,7 +144,7 @@ tests. Python 3.14.7, pytest 9.1.1 and Node v24.21.0 were used.
 - **Frontend:** `node --test frontend/tests/*.test.js` from the repository root
   passes all 39 tests before and after, with zero failures, skips or cancellations.
 - **Tracker:** `python3 tools/check_tasks_md.py TASKS.md` passes on the baseline
-  and final worktree; completion-move results are in [the execution record].
+  and final worktree; completion-move results are in the execution record (retired task 15).
 - **Text-only scope:** executable Python ASTs match baseline after stripping
   docstrings; every JavaScript edit is a comment-only diff. Tests and fixture
   data match baseline byte-for-byte. No dependency, configuration value, build
@@ -157,7 +157,7 @@ tests. Python 3.14.7, pytest 9.1.1 and Node v24.21.0 were used.
   failures; this review does not claim a clean lint/type gate or alter code
   to silence them. The comparison itself passed.
 
-The [execution record] records final Markdown/link, startup and whitespace
+The execution record (retired task 15) records final Markdown/link, startup and whitespace
 checks, memory admission/monitoring and merge/completion details. Live YouTube,
 container builds, cloud deployment and the optional browser fixture run were
 outside this text audit; no new success is claimed for those release gates.
@@ -204,10 +204,8 @@ outside this text audit; no new success is claimed for those release gates.
 [.dockerignore]: ../../.dockerignore
 [tools/check_audio_browser.mjs]: ../../tools/check_audio_browser.mjs
 [tools/check_tasks_md.py]: ../../tools/check_tasks_md.py
-[deployment record]: ../tasks/1-scaleway-deployment.md
 [release-image task]: ../tasks/7-verify-a-reproducible-youtube-capable-release-image.md
 [public-service and cookie-policy task]: ../tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
 [release-gate task]: ../tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
-[the documentation audit]: ../tasks/15-check-dallape-s-documents-docstrings-and-comments-against-current-main.md
-[the execution record]: ../tasks/15-check-dallape-s-documents-docstrings-and-comments-against-current-main.md#execution-record-2026-10-22
-[execution record]: ../tasks/15-check-dallape-s-documents-docstrings-and-comments-against-current-main.md#execution-record-2026-10-22
+
+Retired task sources (1, 15): `git show d63d8d4817548d9d9344464eb42be2649ee21f20:TASKS.md`.

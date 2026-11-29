@@ -1,5 +1,5 @@
 ---
-depends-on: [4, 5, 6, 7, 8, 9, 10]
+depends-on: [7, 8]
 ---
 
 # Document actual contracts and finish the existing release gate
@@ -24,13 +24,13 @@ Public Dallapé users still receive the older client, which discards backend
 format details and can label downloads with catalog guesses. The metadata
 implementation remains accepted in [the tracker]; this is a release gap, not a
 reopened implementation task. No application behavior was changed in this
-follow-up. The [deployment record] now owns the dated observation and a concrete
+follow-up. The deployment record (history: `git show d63d8d4817548d9d9344464eb42be2649ee21f20:git show d63d8d4817548d9d9344464eb42be2649ee21f20:docs/tasks/1-scaleway-deployment.md`) now owns the dated observation and a concrete
 post-release procedure, including success, failure and unexercised cases.
 
 Owner: Antti, as the next authorized Scaleway release operator. The next event
 is a separately authorized container release containing the accepted metadata
 implementation and its compatible backend. After that release, Antti runs the
-[metadata verification procedure] and saves the release commit, image digest,
+metadata verification procedure (history: `git show d63d8d4817548d9d9344464eb42be2649ee21f20:git show d63d8d4817548d9d9344464eb42be2649ee21f20:docs/tasks/1-scaleway-deployment.md`) and saves the release commit, image digest,
 UTC time, public source comparison and browser/API observations in the deployment
 record. Record this gate as passed only after the live checks succeed; local
 fixture tests alone do not establish production behavior. Do not deploy as part
@@ -50,5 +50,3 @@ or in the release-gate work, and records the result in the deployment record.
 No new decision or deployment authorization is requested now.
 
 [the tracker]: ../../TASKS.md
-[deployment record]: 1-scaleway-deployment.md#production-metadata-gap-2026-11-01
-[metadata verification procedure]: 1-scaleway-deployment.md#metadata-check-after-an-authorized-release

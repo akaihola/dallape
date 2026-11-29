@@ -38,8 +38,8 @@ a module.
   buffered timestamps, readiness and successful playback; unsupported MSE waits
   for a completed Blob. Rate, volume, captured mute state and restoration on
   pause/seek/failure are implemented in [frontend/app.js, lines 285–425][app].
-  `f2e324a` and `ff70f38` deliver [request ownership and retries][hai4] (HAI-4)
-  and [playable audio activation][hai5] (HAI-5). Both are accepted. The original
+  `f2e324a` and `ff70f38` deliver request ownership and retries (retired task 4) (HAI-4)
+  and playable audio activation (retired task 5) (HAI-5). Both are accepted. The original
   mute-before-attachment defect is gone, but recovery still couples playback
   failure to transfer destruction: **N1** below. The recorded AAC MSE failure
   with completed-Blob recovery is historical evidence, not a fresh browser run.
@@ -51,7 +51,7 @@ a module.
   retired transfers. [frontend/tests/app.test.js, lines 107–237 and 250–285][app-tests]
   exercises deferred success/failure, navigation back to the same video,
   rapid first submissions, retired callbacks and same-format retries.
-  [Request ownership and retries][hai4] (HAI-4) is accepted; no duplicate draft.
+  Request ownership and retries (retired task 4) (HAI-4) is accepted; no duplicate draft.
 
 - **F3 — Resolved; original rank 3, P1.** `6203e6b` checks status, encoding,
   Content-Range, declared length and received bytes; it holds the last block
@@ -61,7 +61,7 @@ a module.
   and 216–232][backend] and [frontend/app.js, lines 243–282][app]. The actual
   Uvicorn framing and disconnect cases in [backend/tests/test_stream.py,
   lines 119–258][stream-tests] pass in this recheck. [Stream integrity and
-  recovery][hai6] (HAI-6) is accepted. The documented lack of a hard wall-clock
+  recovery]hai6 (retired task 6) (HAI-6) is accepted. The documented lack of a hard wall-clock
   deadline for a continuously trickling blocking read belongs to F5, not a
   reopened range-integrity defect.
 
@@ -83,7 +83,7 @@ a module.
   lines 23–24, 95–177 and 189–232][backend]. Extraction itself still has no
   application admission, total-operation deadline or media size/duration policy;
   stream timeouts do not cover its earlier work. Anonymous callers can initiate
-  extraction and streaming. [The deployment record, lines 82–85][deployment]
+  extraction and streaming. The deployment record, lines 82–85 (retired task 1)
   records max-scale 2, concurrency autoscaling threshold 20 and provider timeout
   900 seconds; those are historical provider settings, not application admission
   limits. Cookie-enabled calls still inherit shared account authority. Open owner:
@@ -106,7 +106,7 @@ a module.
   lines 9–12, 107–128, 212–282 and 318–379][app] and [frontend/config.js,
   lines 5–7][config]. The default 192 MiB reserve accounts for three encoded
   copies, admitting at most 64 MiB of retained audio; it is not a browser process
-  memory cap. [Browser retention and cleanup][hai9] (HAI-9) is accepted and
+  memory cap. Browser retention and cleanup (retired task 9) (HAI-9) is accepted and
   records both bounded ownership and growing browser memory counters without
   claiming GC timing. [frontend/tests/app.test.js, lines 491–597][app-tests]
   passes eviction, refetch, late EOF, cancellation, active URL and rollback cases.
@@ -116,7 +116,7 @@ a module.
   MIME and filename fields. See [frontend/app.js, lines 163–174, 203–204,
   270 and 431–466][app] and [backend/app.py, lines 68–88][backend]. The
   captured multilingual fixture and synthetic missing-field/changed-bitrate
-  cases cover the original contract mismatch. [Backend format metadata][hai10]
+  cases cover the original contract mismatch. Backend format metadata (retired task 10)
   (HAI-10) is accepted. N1 concerns download survival after a playback error,
   not loss of the format metadata repaired here.
 
@@ -141,11 +141,11 @@ a module.
   and rejects credentials and unsupported authorities. [backend/app.py,
   lines 27–47][backend], [backend/tests/test_app.py, lines 119–131][backend-tests]
   and [frontend/tests/providers.test.js, lines 38–49][provider-tests] provide
-  the independent boundary checks owned by accepted [stream integrity][hai6].
+  the independent boundary checks owned by accepted stream integrity (retired task 6).
 - **Accessible selection — Resolved in implementation.** `ff70f38` adds the
   explicit label, status output and pressed/busy/playing state in
   [frontend/index.html, lines 15–20][html] and [frontend/app.js, lines 450–462][app].
-  [Playable activation][hai5] records keyboard and accessibility snapshot
+  Playable activation (retired task 5) records keyboard and accessibility snapshot
   checks, not a human screen-reader listening session.
 - **Iframe failures — Resolved.** `f2e324a` adds visible errors, timeouts,
   mount recreation and retry guards in [frontend/app.js, lines 32–104][app],
@@ -208,7 +208,7 @@ a module.
   Blob retry where supported. Transfer corruption, budget overflow and explicit
   retirement must still cancel and discard. No new lifecycle framework is needed.
 
-  Fixed by [13].
+  Fixed by 13 (retired task 13).
 
 ## Design assessment of the added code
 
@@ -237,16 +237,16 @@ them with a testing framework.
 
 ## Remediation and open-issue reconciliation
 
-Original steps 1, 3, 6 and 7 are resolved through accepted [request ownership][hai4],
-[stream integrity][hai6], [browser retention][hai9] and [format metadata][hai10].
-Step 2 changed through accepted [playable activation][hai5]; N1 is the newly
+Original steps 1, 3, 6 and 7 are resolved through accepted request ownership (retired task 4),
+stream integrity (retired task 6), browser retention (retired task 9) and format metadata (retired task 10).
+Step 2 changed through accepted playable activation (retired task 5); N1 is the newly
 identified follow-up. Steps 4, 5 and 8 changed but remain open in [release image
 verification][hai7], [public limits and cookie policy][hai8], and [contracts and
 the release gate][hai11]. These three are currently **Unverified proposals**,
 not accepted or scheduled work.
 
 No duplicate issues are drafted for F4, F5, F6 or remaining F9. The existing
-[Scaleway deployment task][deployment] retains live-validation ownership, and
+Scaleway deployment task (retired task 1) retains live-validation ownership, and
 the [tracker] retains the separate scanner WAF issue. Accepted historical work
 and its evidence remain intact. No new issues were filed.
 
@@ -296,8 +296,8 @@ and tracker refactors for this tier-3 project.
 ## Draft issues
 
 One draft; the steward decides whether to file it. No open issue specifically
-owns N1. [Playable activation][hai5], [browser retention][hai9] and
-[format metadata][hai10] are accepted. The broader [release gate][hai11] owns
+owns N1. Playable activation (retired task 5), browser retention (retired task 9) and
+format metadata (retired task 10) are accepted. The broader [release gate][hai11] owns
 progressive browser evidence, not this newly demonstrated transfer-disposal fix.
 
 - **Title:** Preserve audio downloads after playback fails before EOF.
@@ -341,13 +341,8 @@ progressive browser evidence, not this newly demonstrated transfer-disposal fix.
 [worker]: ../../deploy/cloudflare/worker.js
 [fixture]: ../../frontend/tests/fixtures/youtube-multilingual.json
 [tracker-check]: ../../tools/check_tasks_md.py
-[deployment]: ../tasks/1-scaleway-deployment.md
-[hai4]: ../tasks/4-fix-audio-request-ownership-and-retry-recovery.md
-[hai5]: ../tasks/5-activate-replacement-audio-only-when-it-can-play.md
-[hai6]: ../tasks/6-validate-audio-stream-bytes-and-failure-recovery.md
 [hai7]: ../tasks/7-verify-a-reproducible-youtube-capable-release-image.md
 [hai8]: ../tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
-[hai9]: ../tasks/9-bound-browser-audio-retention-and-clean-retired-tracks.md
-[hai10]: ../tasks/10-use-backend-format-metadata-for-playback-and-downloads.md
 [hai11]: ../tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
-[13]: ../tasks/13-preserve-audio-downloads-after-playback-fails-before-eof.md
+
+Retired task sources (1, 4, 5, 6, 9, 10, 13): `git show d63d8d4817548d9d9344464eb42be2649ee21f20:TASKS.md`.
