@@ -90,8 +90,9 @@ Rules for TASKS.md usage are at the bottom of the file.
   Cloudflare loading Worker, following drum-transcribe.
       <!-- hai:{"updatedAt":"2026-10-24T07:09:36.901Z"} -->
 - [ ] [*] Retry what task 5f5f0c2e-1492-41fc-bc30-4d7209808ebf tried, but now with `, scw`.
-- [ ] [*] If on a NixOS host with no `scw` installed but `comma` available, always use
+- [x] [*] If on a NixOS host with no `scw` installed but `comma` available, always use
   `, scw` instead of just `scw`.
+      <!-- hai:{"id":"simple-2de8a3a262512c88","updatedAt":"2026-11-29T11:34:03.750Z"} -->
 - [x] [*] Create a `Dockerfile` for running the backend on Google Cloud Run, Fly.io, or an
   always-on VPS. Build and test it.
       <!-- hai:{"id":"simple-87d137b900ac5652","updatedAt":"2026-10-21T05:30:49.274Z"} -->
