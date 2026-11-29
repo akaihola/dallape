@@ -23,6 +23,9 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## In Progress
 
+- [~] [*] Apply vault 475 completion rules and retire finished records
+      <!-- hai:{"id":"simple-7d767666-dc7c-4649-b5b2-91aa53c0f486","createdAt":"2026-11-29T18:02:06.937Z","updatedAt":"2026-11-29T18:02:06.937Z"} -->
+
 - [~] [*] Deploy the scanner-probe WAF rule defined in
       `docs/tasks/1-scaleway-deployment.md` (needs a Zone WAF Write token).
       <!-- hai:{"id":"simple-f44c0a9406fd9745","updatedAt":"2026-10-19T15:29:01.637Z"} -->
