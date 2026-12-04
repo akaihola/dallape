@@ -21,10 +21,10 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## Scheduled
 
-- [21] Delete the merged local branches Antti approved
-  <!-- hai:{"id":"simple-6bf79253-9d77-4e50-8d70-c668ad4ac685","createdAt":"2026-12-04T05:33:19.563Z","updatedAt":"2026-12-04T05:43:42.133Z"} -->
-
 ## In Progress
+
+- [~] [21] Delete the merged local branches Antti approved
+      <!-- hai:{"id":"simple-6bf79253-9d77-4e50-8d70-c668ad4ac685","createdAt":"2026-12-04T05:33:19.563Z","updatedAt":"2026-12-04T05:44:40.110Z"} -->
 
 - [~] [*] Deploy the scanner-probe WAF rule defined in the archived deployment
       spec (`git show
