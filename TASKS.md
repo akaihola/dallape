@@ -19,6 +19,9 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## Ordered backlog
 
+- [21] Delete the merged local branches Antti approved
+  <!-- hai:{"id":"simple-6bf79253-9d77-4e50-8d70-c668ad4ac685","createdAt":"2026-12-04T05:33:19.563Z","updatedAt":"2026-12-04T05:33:19.563Z"} -->
+
 ## Scheduled
 
 ## In Progress
@@ -37,7 +40,7 @@ Rules for TASKS.md usage are at the bottom of the file.
 ---
 
 
-<!-- hai:reserved-numbers:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20 -->
+<!-- hai:reserved-numbers:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21 -->
 
 
 
@@ -50,6 +53,8 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 
 [11]: docs/tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
+
+[21]: docs/tasks/21-delete-the-merged-local-branches-antti-approved.md
 
 ## Rules
 
