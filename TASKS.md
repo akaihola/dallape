@@ -23,9 +23,6 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## In Progress
 
-- [~] [21] Delete the merged local branches Antti approved
-      <!-- hai:{"id":"simple-6bf79253-9d77-4e50-8d70-c668ad4ac685","createdAt":"2026-12-04T05:33:19.563Z","updatedAt":"2026-12-04T05:44:40.110Z"} -->
-
 - [~] [*] Deploy the scanner-probe WAF rule defined in the archived deployment
       spec (`git show
       d63d8d4817548d9d9344464eb42be2649ee21f20:docs/tasks/1-scaleway-deployment.md`,
@@ -53,8 +50,6 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 
 [11]: docs/tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
-
-[21]: docs/tasks/21-delete-the-merged-local-branches-antti-approved.md
 
 ## Rules
 
