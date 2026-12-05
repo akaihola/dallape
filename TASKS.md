@@ -23,13 +23,6 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## In Progress
 
-- [~] [*] Deploy the scanner-probe WAF rule defined in the archived deployment
-      spec (`git show
-      d63d8d4817548d9d9344464eb42be2649ee21f20:docs/tasks/1-scaleway-deployment.md`,
-      section "Block scanner probes with Cloudflare WAF") (needs a Zone WAF
-      Write token).
-      <!-- hai:{"id":"simple-f44c0a9406fd9745","updatedAt":"2026-11-29T19:10:17.821Z"} -->
-
 ## Completed / Accepted
 
 [*]: TASKS.md

@@ -102,7 +102,7 @@ were not scanned; they are not pushed.
   unchanged and adds no marker.
 - **Effect:** a client that calls the container URL skips everything Cloudflare
   does. That includes the defined
-  scanner-probe WAF rule (retired task 1) (In Progress in the [tracker]), any Cloudflare rate
+  scanner-probe WAF rule (retired task 1) (In Progress in the [tracker]; deployed on 2026-12-05), any Cloudflare rate
   limiting or bot rule that [8] might choose, and the loading page. On a direct
   request, `CF-Connecting-IP` and `X-Forwarded-For` are set by the caller, so
   per-client admission keyed on them can be spoofed. Removing the URL from the

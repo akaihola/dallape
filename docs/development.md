@@ -83,8 +83,8 @@ upstream fetch failure or upstream status 502 and above. The page polls health
 every two seconds and reloads once healthy. Non-navigation requests pass through.
 The API's separate no-Worker route is configured outside
 [deploy/cloudflare/wrangler.toml]; that exclusion is not enforced by the handler.
-The scanner WAF rule (retired task 1) is documented separately and still awaits deployment
-in [TASKS.md]. These are repository records, not a fresh live-configuration check.
+The scanner WAF rule (retired task 1) is documented separately and was deployed on
+2026-12-05. These are repository records, not a fresh live-configuration check.
 
 ### Publish an image after release authorization
 

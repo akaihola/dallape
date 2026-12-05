@@ -247,7 +247,8 @@ not accepted or scheduled work.
 
 No duplicate issues are drafted for F4, F5, F6 or remaining F9. The existing
 Scaleway deployment task (retired task 1) retains live-validation ownership, and
-the [tracker] retains the separate scanner WAF issue. Accepted historical work
+the [tracker] retains the separate scanner WAF issue (deployed on 2026-12-05,
+then removed from the tracker). Accepted historical work
 and its evidence remain intact. No new issues were filed.
 
 ## Do these three first

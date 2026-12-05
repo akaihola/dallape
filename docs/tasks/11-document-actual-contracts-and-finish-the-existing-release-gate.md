@@ -16,7 +16,7 @@ Original step 8, F9 and remaining F4/F5 validation. Continue deployment evidence
 - Document API parameters/fields/errors, protocol subset, partial streams, retry/playback fallback/cache behavior, operating limits, cookie policy, ephemeral yt-dlp state and rollback near existing sections.
 - Record complete backend/frontend regression results and local tracker check, plus image checks on a suitable host. Preserve historical failed/blocked attempts and distinguish historical evidence from new results.
 - In task [1], finish a real scale-to-zero cold start/loading-page check, and record remaining progressive playback, cross-origin and bounded-concurrency gates with image digest and cold/warm timings. Reuse existing exact full-transfer evidence where still applicable; state cookie mode if used.
-- Same-origin serving supersedes a mandatory frontend/config.js endpoint switch; retain the fallback configuration/image before future switches. Keep the scanner WAF deployment in its existing issue, without duplicating it.
+- Same-origin serving supersedes a mandatory frontend/config.js endpoint switch; retain the fallback configuration/image before future switches. The scanner WAF rule was deployed on 2026-12-05; do not duplicate it.
 
 ## Production metadata gate, 2026-11-01
 
