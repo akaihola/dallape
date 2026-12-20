@@ -4,6 +4,9 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 ## Unverified proposals
 
+- [22] Restore YouTube video fetching from the cloud container
+  <!-- hai:{"id":"simple-84628534-e8fb-4b18-97bf-96b69397516f","createdAt":"2026-12-20T21:14:34.580Z","updatedAt":"2026-12-20T21:14:34.580Z"} -->
+
 - [11] Document actual contracts and finish the existing release gate
     - Depends on: [7], [8]
 
@@ -30,7 +33,7 @@ Rules for TASKS.md usage are at the bottom of the file.
 ---
 
 
-<!-- hai:reserved-numbers:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21 -->
+<!-- hai:reserved-numbers:1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22 -->
 
 
 
@@ -43,6 +46,8 @@ Rules for TASKS.md usage are at the bottom of the file.
 
 
 [11]: docs/tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
+
+[22]: docs/tasks/22-restore-youtube-video-fetching-from-the-cloud-container.md
 
 ## Rules
 
