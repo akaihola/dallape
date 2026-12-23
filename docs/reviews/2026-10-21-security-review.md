@@ -347,8 +347,8 @@ The steward decides whether to file these.
 [providers-tests]: ../../frontend/tests/providers.test.js
 [config]: ../../frontend/config.js
 [index]: ../../frontend/index.html
-[worker]: ../../deploy/cloudflare/worker.js
-[wrangler]: ../../deploy/cloudflare/wrangler.toml
+[worker]: https://github.com/akaihola/dallape/blob/b68206b8fcfa049ab2b2eeff566b49de535b7301/deploy/cloudflare/worker.js
+[wrangler]: https://github.com/akaihola/dallape/blob/b68206b8fcfa049ab2b2eeff566b49de535b7301/deploy/cloudflare/wrangler.toml
 [dockerfile]: ../../deploy/Dockerfile
 [dockerignore]: ../../.dockerignore
 [gitignore]: ../../.gitignore

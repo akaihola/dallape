@@ -209,7 +209,7 @@ def video_info(url: str) -> dict:
 
 @app.get("/api/health")
 def health():
-    """Cheap, side-effect-free probe; the Cloudflare loading page polls it."""
+    """Cheap, side-effect-free probe."""
     return {"ok": True}
 
 

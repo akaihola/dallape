@@ -1,8 +1,0 @@
-# Worker in front of dallape.vempai.men: shows a "Starting up…" page while
-# the sleeping Scaleway container wakes. See git show d63d8d4817548d9d9344464eb42be2649ee21f20:docs/tasks/1-scaleway-deployment.md.
-# The /api/* "no Worker" route lives outside this file (Cloudflare API).
-name = "dallape-front"
-main = "worker.js"
-compatibility_date = "2026-09-26"
-workers_dev = false
-routes = [{ pattern = "dallape.vempai.men/*", zone_name = "vempai.men" }]

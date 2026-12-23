@@ -339,7 +339,7 @@ progressive browser evidence, not this newly demonstrated transfer-disposal fix.
 [html]: ../../frontend/index.html
 [readme]: ../../README.md
 [browser-check]: ../../tools/check_audio_browser.mjs
-[worker]: ../../deploy/cloudflare/worker.js
+[worker]: https://github.com/akaihola/dallape/blob/b68206b8fcfa049ab2b2eeff566b49de535b7301/deploy/cloudflare/worker.js
 [fixture]: ../../frontend/tests/fixtures/youtube-multilingual.json
 [tracker-check]: ../../tools/check_tasks_md.py
 [hai7]: ../tasks/7-verify-a-reproducible-youtube-capable-release-image.md

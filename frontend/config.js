@@ -1,5 +1,5 @@
 // Base URL of the Dallapé API. Empty string = same origin, which is how both
-// local development and the Scaleway container serve it.
+// local development and the container image serve it.
 window.DALLAPE_API_BASE = "";
 
 // Tab-local LRU retention; reload after changing settings. maxVideos/maxBytes

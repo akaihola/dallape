@@ -199,8 +199,8 @@ outside this text audit; no new success is claimed for those release gates.
 [backend/pyproject.toml]: ../../backend/pyproject.toml
 [backend/uv.lock]: ../../backend/uv.lock
 [deploy/Dockerfile]: ../../deploy/Dockerfile
-[deploy/cloudflare/worker.js]: ../../deploy/cloudflare/worker.js
-[deploy/cloudflare/wrangler.toml]: ../../deploy/cloudflare/wrangler.toml
+[deploy/cloudflare/worker.js]: https://github.com/akaihola/dallape/blob/b68206b8fcfa049ab2b2eeff566b49de535b7301/deploy/cloudflare/worker.js
+[deploy/cloudflare/wrangler.toml]: https://github.com/akaihola/dallape/blob/b68206b8fcfa049ab2b2eeff566b49de535b7301/deploy/cloudflare/wrangler.toml
 [.dockerignore]: ../../.dockerignore
 [tools/check_audio_browser.mjs]: ../../tools/check_audio_browser.mjs
 [tools/check_tasks_md.py]: ../../tools/check_tasks_md.py
