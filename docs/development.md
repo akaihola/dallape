@@ -93,11 +93,13 @@ Removed on 2026-12-23:
 - the DNS record for `dallape.vempai.men`
 - the Scaleway image store (registry namespace) `dallape`
 
-Still to be removed when this was written:
+Removed on 2026-12-24:
 
 - the Scaleway container `app` and its containers namespace `dallape`
-- the Cloudflare firewall rule "Dallape: block secret and repository probes",
-  which matches only the retired address and so does nothing now
+
+Not removed by these steps, and not checked since: the Cloudflare firewall
+rule "Dallape: block secret and repository probes". It matches only the
+retired address, so it does nothing now.
 
 The Scaleway **project** is also named `dallape`. It holds drum-transcribe's
 containers, images and buckets, so it must stay.
