@@ -59,9 +59,8 @@ Reload the page after changing frontend configuration.
 - **YTDLP_COOKIEFILE:** unset by default; a Netscape cookie-file path passed
   directly to every extraction and stream operation. The locked yt-dlp can save
   this file on close, so a read-only mount is not supported safely and concurrent
-  operations can share writes. Public callers also share the account's access.
-  The [public-service and cookie-policy task] owns the unresolved policy and
-  isolation work. Never bake cookies or credentials into an image.
+  operations can share writes. Anyone who can reach the server also shares the
+  account's access. Never bake cookies or credentials into an image.
 
 The application keeps no media files or durable data. `ydl_opts` leaves yt-dlp's
 filesystem cache enabled, and cookie mode can write the configured file. There
@@ -78,8 +77,8 @@ server above needs no image.
 
 To update yt-dlp, run `uv lock --upgrade-package yt-dlp` from [backend/], then
 validate the candidate image and provider behavior before using it. The
-current image uses a mutable base tag and the locked bare yt-dlp package;
-challenge-runtime reproducibility is part of the [release-image task].
+current image uses a mutable base tag and the locked bare yt-dlp package.
+Whether it can answer YouTube's JavaScript challenges reliably is unverified.
 
 ## Retired cloud deployment
 
@@ -121,7 +120,6 @@ source is there too, under `deploy/cloudflare/`.
 [cache settings]: audio-contract.md#cache-settings
 [stream contract]: audio-contract.md#http-contract
 [deploy/Dockerfile]: ../deploy/Dockerfile
-[release-image task]: tasks/7-verify-a-reproducible-youtube-capable-release-image.md
-[public-service and cookie-policy task]: tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
 
 Retired task sources (1, 17): `git show d63d8d4817548d9d9344464eb42be2649ee21f20:TASKS.md`.
+Tasks 7, 8 and 11 were dropped on 2026-12-24 with the public site: `git show 41570b3f8b7938009421e691dcf9c1ed162b51c7:TASKS.md`.

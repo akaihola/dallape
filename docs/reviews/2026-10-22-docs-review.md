@@ -204,8 +204,8 @@ outside this text audit; no new success is claimed for those release gates.
 [.dockerignore]: ../../.dockerignore
 [tools/check_audio_browser.mjs]: ../../tools/check_audio_browser.mjs
 [tools/check_tasks_md.py]: ../../tools/check_tasks_md.py
-[release-image task]: ../tasks/7-verify-a-reproducible-youtube-capable-release-image.md
-[public-service and cookie-policy task]: ../tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
-[release-gate task]: ../tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
+[release-image task]: https://github.com/akaihola/dallape/blob/41570b3f8b7938009421e691dcf9c1ed162b51c7/docs/tasks/7-verify-a-reproducible-youtube-capable-release-image.md
+[public-service and cookie-policy task]: https://github.com/akaihola/dallape/blob/41570b3f8b7938009421e691dcf9c1ed162b51c7/docs/tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
+[release-gate task]: https://github.com/akaihola/dallape/blob/41570b3f8b7938009421e691dcf9c1ed162b51c7/docs/tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
 
 Retired task sources (1, 15): `git show d63d8d4817548d9d9344464eb42be2649ee21f20:TASKS.md`.

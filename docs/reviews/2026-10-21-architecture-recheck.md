@@ -342,8 +342,8 @@ progressive browser evidence, not this newly demonstrated transfer-disposal fix.
 [worker]: https://github.com/akaihola/dallape/blob/b68206b8fcfa049ab2b2eeff566b49de535b7301/deploy/cloudflare/worker.js
 [fixture]: ../../frontend/tests/fixtures/youtube-multilingual.json
 [tracker-check]: ../../tools/check_tasks_md.py
-[hai7]: ../tasks/7-verify-a-reproducible-youtube-capable-release-image.md
-[hai8]: ../tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
-[hai11]: ../tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
+[hai7]: https://github.com/akaihola/dallape/blob/41570b3f8b7938009421e691dcf9c1ed162b51c7/docs/tasks/7-verify-a-reproducible-youtube-capable-release-image.md
+[hai8]: https://github.com/akaihola/dallape/blob/41570b3f8b7938009421e691dcf9c1ed162b51c7/docs/tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
+[hai11]: https://github.com/akaihola/dallape/blob/41570b3f8b7938009421e691dcf9c1ed162b51c7/docs/tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
 
 Retired task sources (1, 4, 5, 6, 9, 10, 13): `git show d63d8d4817548d9d9344464eb42be2649ee21f20:TASKS.md`.

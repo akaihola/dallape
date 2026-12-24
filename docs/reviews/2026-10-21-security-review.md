@@ -329,9 +329,9 @@ The steward decides whether to file these.
   A title containing U+202E, a tab and `/` gives a download name without them,
   in both `Content-Disposition` and `/api/formats`.
 
-[8]: ../tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
-[7]: ../tasks/7-verify-a-reproducible-youtube-capable-release-image.md
-[11]: ../tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
+[8]: https://github.com/akaihola/dallape/blob/41570b3f8b7938009421e691dcf9c1ed162b51c7/docs/tasks/8-bound-public-audio-work-and-decide-safe-cookie-policy.md
+[7]: https://github.com/akaihola/dallape/blob/41570b3f8b7938009421e691dcf9c1ed162b51c7/docs/tasks/7-verify-a-reproducible-youtube-capable-release-image.md
+[11]: https://github.com/akaihola/dallape/blob/41570b3f8b7938009421e691dcf9c1ed162b51c7/docs/tasks/11-document-actual-contracts-and-finish-the-existing-release-gate.md
 [tracker]: ../../TASKS.md
 [original-review]: ../2026-09-19-architecture-review-and-remediation-plan.md
 [readme]: ../../README.md
