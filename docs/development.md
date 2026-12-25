@@ -96,9 +96,8 @@ Removed on 2026-12-24:
 
 - the Scaleway container `app` and its containers namespace `dallape`
 
-Not removed by these steps, and not checked since: the Cloudflare firewall
-rule "Dallape: block secret and repository probes". It matches only the
-retired address, so it does nothing now.
+Removed by Antti on 2026-12-25: the Cloudflare firewall rule "Dallape: block
+secret and repository probes".
 
 The Scaleway **project** is also named `dallape`. It holds drum-transcribe's
 containers, images and buckets, so it must stay.
